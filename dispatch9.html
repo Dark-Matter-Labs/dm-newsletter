@@ -247,9 +247,6 @@ main a:hover{text-decoration-thickness:2px}
       </div>
       <div class="ten" aria-label="10 years">10<small>years since five people started Dm in London</small></div>
     </div>
-    <div class="map" id="map" tabindex="0" role="img" aria-label="A map of the 17 places where people at Dm live, with day and night as they are now. Left and right arrow keys move the sun."><canvas id="mapc"></canvas><div class="maptip" id="maptip" hidden></div></div>
-    <div class="mapbar"><span id="mapnow" aria-live="polite"></span><span class="mapbtns"><button class="chip" id="nowBtn" hidden>Back to now</button><button class="chip" id="nyBtn">Ring in 2027 around Dm</button></span></div>
-    <p class="maphint">Drag across the map to move the sun. Tap a place to see the time there.</p>
   </div>
 </header>
 
@@ -263,7 +260,7 @@ main a:hover{text-decoration-thickness:2px}
     <p>This is also our ninth issue in a row, which may be a Dm record. We have tried to keep a regular newsletter a few times before. Even Issue #1 was drafted in January, quietly faded, and only went out at Easter. ‘Sound familiar?’, it asked. Nine issues later, it seems to have stuck.</p>
   </div>
   <nav class="toc" aria-label="In this issue">
-    <a href="#numbers">2026 in numbers</a><a href="#stories">The year in six short stories</a><a href="#months">The year, month by month</a><a href="#november">November in brief</a><a href="#road">xCO on the road</a><a href="#pets">Pets of Dm</a><a href="#people">People</a><a href="#reflect">Your turn</a><a href="#holiday">Before the break</a><a href="#next">What’s next</a>
+    <a href="#numbers">2026 in numbers</a><a href="#stories">The year in six short stories</a><a href="#months">The year, month by month</a><a href="#november">November in brief</a><a href="#road">xCO on the road</a><a href="#pets">Pets of Dm</a><a href="#people">People</a><a href="#reflect">Your turn</a><a href="#holiday">Before the break</a><a href="#around">Day and night across Dm</a><a href="#next">What’s next</a>
   </nav>
 </div></section>
 
@@ -435,6 +432,13 @@ main a:hover{text-decoration-thickness:2px}
   <button class="pill" id="pullBtn" type="button">Pull</button>
 </div></section>
 
+<section class="band dark" id="around"><div class="wrap">
+  <h2>Day and night across Dm’s 17 places</h2>
+    <div class="map" id="map" tabindex="0" role="img" aria-label="A map of the 17 places where people at Dm live, with day and night as they are now. Left and right arrow keys move the sun."><canvas id="mapc"></canvas><div class="maptip" id="maptip" hidden></div></div>
+    <div class="mapbar"><span id="mapnow" aria-live="polite"></span><span class="mapbtns"><button class="chip" id="nowBtn" hidden>Back to now</button><button class="chip" id="nyBtn">Ring in 2027 around Dm</button></span></div>
+    <p class="maphint">Drag across the map to move the sun. Tap a place to see the time there.</p>
+</div></section>
+
 <section class="band" id="next" style="background:var(--field)"><div class="wrap two">
   <div><h2>What’s next</h2><div class="scroll" style="margin-top:18px"><table id="nextTable"></table></div></div>
   <div><h3>A few asks before the break</h3><ul class="asks"><li>Log your time in Streamtime, all the way to 31 December.</li><li>Upload your receipts to Dext — we had £14,000 worth of unprocessed expenses!</li><li>Turn on two-factor sign-in for Google before it is enforced.</li><li>Send one word, sentence, or picture back.</li><li><a href="https://form.typeform.com/to/qUjAAXiJ" target="_blank" rel="noopener">Send in a signal</a> that you are sensing, for the Health Keepers to review every two weeks.</li><li>Tag anything for January’s issue with #addtonewsletter.</li></ul>
@@ -543,7 +547,7 @@ const next=[['Around 4 December','Two-factor sign-in becomes mandatory on Google
 $('#nextTable').innerHTML=next.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
 
 /* winter lights */
-const fests=['Hanukkah, 4 to 12 December','Santa Lucia in Sweden, 13 December','The winter solstice, 21 December','Dongji in Korea, 22 December','Christmas, 25 December','Kwanzaa, 26 December to 1 January','Hogmanay in Scotland, 31 December'];
+const fests=['Hanukkah, 4 to 12 December','Santa Lucia in Sweden, 13 December','The winter solstice, 21 December','Dongji in Korea, 22 December','Christmas, 25 December','Kwanzaa, 26 December to 1 January','Hogmanay in Scotland, 31 December','Orthodox Christmas, 7 January'];
 $('#lights').innerHTML=fests.map(f=>`<button class="light" aria-pressed="false"><span class="bulb"></span><span>${esc(f)}</span></button>`).join('');
 document.querySelectorAll('.light').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
  const all=[...document.querySelectorAll('.light')].every(x=>x.getAttribute('aria-pressed')==='true');$('#holiday').classList.toggle('lit',all);if(all)secret('lights','All the winter lights are lit.')});
