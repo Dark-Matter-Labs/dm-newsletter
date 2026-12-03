@@ -104,6 +104,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .months{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
 .months li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
 .months b{font-size:26px;letter-spacing:-.01em}
+.months .iss{white-space:nowrap;font-size:14px;font-weight:600;margin-left:4px}
 @media(min-width:900px){.months{grid-template-columns:1fr 1fr;column-gap:48px}}
 /* brief */
 .brief{display:grid;gap:28px 48px;margin-top:20px}
@@ -235,7 +236,7 @@ main a:hover{text-decoration-thickness:2px}
     <div class="hero">
       <div>
         <h1>The end-of-year letter</h1>
-        <p class="sub">Dm’s tenth anniversary year, looked back on in numbers, months and one question for you.</p>
+        <p class="sub">The year has gone in a flash, or was too slow at times. Here’s the final Dispatch of the year, looking back in numbers.</p>
         <div class="heads">
           <div><div class="big">71,000</div><span>visitors to darkmatterlabs.org</span></div>
           <div><div class="big">193,244</div><span>Slack messages, January to November</span></div>
@@ -256,7 +257,8 @@ main a:hover{text-decoration-thickness:2px}
     <h2>Dear Dm,</h2>
     <p>Ten years ago Dark Matter Labs was five people inside 00 in London, running an experiment. This year the website lists 67 of us, and 56 alumni who helped get us here. We are spread across five entities, a Berlin home at medulla that opened on 1 May, and a first spin-in, RZ Studio, which has been set up as its own entity under the DML Group.</p>
     <p>This year we reorganised how we govern ourselves while doing the work, and we postponed the all-team gathering. We also won an Honorary Mention at Prix Ars Electronica, were commissioned by Homes England through HDCE, signed the next NetZeroCities agreement on schedule, and saw the Mumbai Risk Clinic method taken up in Nairobi.</p>
-    <p>There is the usual news from November, but most of this issue looks back at the whole year. Near the end there is a space to stop and reflect, and to send one thing back: a word, a sentence, or a picture. This page also has ten secrets hidden in it, one for each year of Dm. Happy hunting.</p>
+    <p>There is the usual news from November, but most of this issue looks back at the whole year. Near the end there is a space to stop and reflect, and to send one thing back: a word, a sentence, or a picture. This page also has ten secrets hidden in it, one for each year of Dm. <a href="https://dark-matter-labs.github.io/dm-newsletter/dispatch1">Issue #1</a> had five Easter eggs, so we have doubled down. Happy hunting.</p>
+    <p>This is also our ninth issue in a row, which may be a Dm record. We have tried to keep a regular newsletter a few times before. Even Issue #1 was drafted in January, quietly faded, and only went out at Easter. ‘Sound familiar?’, it asked. Nine issues later, it seems to have stuck.</p>
   </div>
   <nav class="toc" aria-label="In this issue">
     <a href="#numbers">2026 in numbers</a><a href="#stories">The year in six short stories</a><a href="#months">The year, month by month</a><a href="#november">November in brief</a><a href="#people">People</a><a href="#reflect">Your turn</a><a href="#holiday">Before the break</a><a href="#next">What’s next</a>
@@ -276,13 +278,13 @@ main a:hover{text-decoration-thickness:2px}
       <p>darkmatterlabs.org had 71,000 visitors this year, who opened 169,000 pages. After the homepage, the most-visited pages were the feed (24,000 views), jobs (20,000), and the team page (20,000). People came to see who we are as often as they came looking for work.</p>
       <p>Google sent 31,000 visitors, and 29,000 typed our address or followed a saved link. Further down, chatgpt.com sent us 966 visitors and LinkedIn sent 993: a chatbot now points almost as many people our way as our biggest social network does.</p>
       <p>A quarter of visitors were in the UK (27%), followed by the United States (14%), Germany (8%), and Spain (5%). The average page held people for 23 seconds, enough to read this paragraph, with a little time to spare.</p>
-      <p>The main site is one of at least 18 Dm websites. In the last 30 days the smaller ones had about 11,000 pageviews between them, close to the main site’s 14,000.</p></div>
+      <p>Besides darkmatterlabs.org, we run at least 17 smaller websites for our labs and projects. In the last 30 days they had about 11,000 page views between them, almost as many as the main site’s 14,000.</p></div>
       <div class="chart"><h4>Where visitors came from</h4><div id="refs"></div><p class="note">Simple Analytics, 3 December 2025 to 2 December 2026.</p></div></article>
 
     <article class="story"><div><h3>Who read us</h3>
       <p>Our Substack, Provocations, began in January 2025 with one subscriber. It started this year with 726 and has 1,538 today, more than twice as many. The best month was May, with 152 new subscribers. Three readers even pay for it, though everything we post is free.</p>
       <p>We published 11 long reads this year, each on both Medium and Substack. On Substack they had 11,800 views; on Medium, 6,700 views and 2,700 full reads. The Dm publication on Medium has 3,588 followers, up from two in December 2017.</p>
-      <p>The piece that travelled furthest was ‘Visioning without execution is just expensive dreaming’, from June: 390 full reads on Medium, 1,120 views on Substack, and the most-saved Instagram post of the year.</p></div>
+      <p>The piece that travelled furthest was Meggan’s <a href="https://darkmatterlabs.substack.com/p/visioning-without-execution-is-just">‘Visioning without execution is just expensive dreaming’</a>, from June, on what it took to build six climate scenarios for Lund: 390 full reads on Medium, 1,120 views on Substack, and the most-saved Instagram post of the year.</p></div>
       <div class="chart"><h4>Substack subscribers, 1 January to 2 December</h4>
         <div class="dumb"><div class="line" style="left:47.2%;width:52.8%"></div><div class="dot" style="left:47.2%"></div><div class="dot" style="left:100%;background:var(--lilac)"></div><span class="lab" style="left:47.2%">726</span><span class="lab" style="left:calc(100% - 28px)">1,538</span></div>
         <p class="note">Scale starts at zero. More than twice as many readers in eleven months.</p></div></article>
@@ -290,13 +292,13 @@ main a:hover{text-decoration-thickness:2px}
     <article class="story"><div><h3>Who followed us</h3>
       <p>On LinkedIn, 5,160 people followed us between January and November, and our posts were seen 194,000 times. January was almost silent, with 1,316 views all month. March had 41,000.</p>
       <p>Our best day for new followers was 16 June, when 95 people followed us: the day we advertised the Policy Innovation Expert role, our most-seen post of the year (19,394 views). The post that started the most conversation was October’s write-up on building the infrastructure of a learning organisation, with 32 comments.</p>
-      <p>Instagram has 7,798 followers. One post outshone the rest: Neighbourhood Public Square, on 6 November, with 28,000 views and 1,100 likes. The next most-liked post of the year had 371.</p></div>
+      <p>Instagram has 7,798 followers. One post outshone the rest: Neighbourhood Public Square, on 6 November, with 28,000 views and 1,100 likes, about three times as many likes as any other post this year. Neighbourhood Public Square is Civic Square’s £20m development, where Annette, Jack, and Emma are helping shape how its construction alliance works together.</p></div>
       <div class="chart"><h4>LinkedIn views of our posts, by month</h4><div class="cols" id="li"></div><p class="note">LinkedIn page analytics, impressions, January to November.</p></div></article>
 
     <article class="story"><div><h3>How we talked to each other</h3>
       <p>Between January and November we sent 193,244 Slack messages. Of those, 87% were direct messages, and only 7% went to public channels where everyone can read them. Most of Dm happens in private conversations, which may explain the feeling of having missed something.</p>
       <p>Our Slack holds more guests than members: 274 guests and 78 full members. Tuesday is our busiest day. Friday is about 30% quieter, and Sunday, oddly, is busier than Saturday. The busiest day of the year was Monday 16 March, with 1,381 messages. Does anyone remember why?</p>
-      <p>Since June about 36 of us have been on a Google Meet call on a typical weekday. On 31 of the 50 weekend days, at least one of us was on a call. Please rest.</p></div>
+      <p>Since June about 36 of us have been on a Google Meet call on a typical weekday. On 31 of the 50 weekend days, at least one of us was on a call.</p></div>
       <div class="chart"><h4>Where our Slack messages went</h4>
         <div class="stack"><i style="width:87%;background:var(--ink);color:var(--bg)">DMs 87%</i><i style="width:7%;background:var(--lilac)"></i><i style="width:6%;background:var(--rule)"></i></div>
         <p class="note" style="margin-top:0">Lilac: public channels, 7%. Grey: the rest.</p>
@@ -355,14 +357,15 @@ main a:hover{text-decoration-thickness:2px}
     <article><h3>NetZeroCities, signed on time</h3><p>On 1 December Joost announced that the SGA4 grant agreement was signed, ‘to everyone’s surprise, on schedule per 01 Feb!’.</p></article>
     <article><h3>The last 10x100 of the year</h3><p>Joshua and Robyn hosted the 10x100 on 18 November, with breakouts on Securing Urban Futures, xCO, the d.INO wiki, and Berlin multi-solving. From January, each wiki gets one or two human stewards. Next year’s dates are 4 February, 6 May, 2 September, and 25 November.</p><blockquote>‘what a symphony’<cite>Joshua, after the session</cite></blockquote></article>
     <article><h3>Change orchestration: more time, fewer experiments</h3><p>Experiments that want to can now run to the end of January. A baseline survey follows in mid-January, the review in February, and the next cycle starts in early March with fewer experiments: 17 at once was too many to review well.</p></article>
-    <article><h3>Talking about AI</h3><p>Amelia’s write-up on LLMs and our ability to think for ourselves drew 29 replies in #org-hq. Anahat’s design survey found that only one in 21 people is satisfied with AI design output, and she is launching the Dm Desk and an Imagination Wiki in response. The latest <a href="https://app.notion.com/p/darkmatterlabs/Dm-Signals-Synthesis-Cycle-4-3-16-November-2026-41a190f347a280b6bc7ff1844d5ff73d" target="_blank" rel="noopener">Dm Signals synthesis</a> (3 to 16 November) found AI is now the liveliest topic in our shared spaces, with some people growing more cautious and others going all in.</p></article>
+    <article><h3>xCO: Santiago, Brussels, and 15 options</h3><p>xCO’s register now holds 15 options and positions, from xCO-01 to xCO-15. In October the whistle-stop tour in Berlin heard from six of them, and Darko joined full time on oceans. Prateek published <a href="https://dark-matter-labs.github.io/xco-team-wiki/xco-india.html">Expanding Indian Optionality</a>, and Indy published FreeLand, a provisional xCO position for 2027. Robyn now runs the weekly stand-up as an inquiry and is shaping the xCO core logic.</p><p>In late November Sofia and Malik spent a week in Santiago with the regional government. On 14 December Darko and Prateek lead the first Brussels funders’ forum, with Futures Arc and the Irish EU presidency. To catch up, try the <a href="https://optionality.darkmatterlabs.org">xCO website</a>, the <a href="https://civilizationaloptionality.substack.com/">xCO Substack</a>, or Indy’s <a href="https://longnow.org/talks/02026-johar/">Long Now talk</a>.</p></article>
+    <article><h3>Talking about AI</h3><p>Amelia’s <a href="https://darkmatterlabs.slack.com/archives/CC80ATV42/p1794428337123679">write-up on LLMs and our ability to think for ourselves</a> drew more than 30 replies in #org-hq. Anahat’s <a href="https://darkmatterlabs.slack.com/archives/CC80ATV42/p1794235973319909">design survey</a> found that only one in 21 people is satisfied with AI design output, and she is launching the Dm Desk and an Imagination Wiki in response. The latest <a href="https://app.notion.com/p/darkmatterlabs/Dm-Signals-Synthesis-Cycle-4-3-16-November-2026-41a190f347a280b6bc7ff1844d5ff73d" target="_blank" rel="noopener">Dm Signals synthesis</a> (3 to 16 November) found AI is now the liveliest topic in our shared spaces, with some people growing more cautious and others going all in.</p></article>
     <article><h3>The Collaborative: the OAK round is allocated</h3><p>At the Collaborative’s retreat, the partners agreed to split the funding equally, and each chose where its own share goes, with a little room still to adjust. Dm’s share goes to Situation Rooms, Accelerating Place-based Transitions, Collaborative Domain Scoping, Life-aligned AI, and a Danish demonstration case for green-building investment. The work runs from about March 2027 to March 2028.</p></article>
   </div>
 </div></section>
 
 <section class="band" id="people" style="background:var(--field)"><div class="wrap two">
   <div><h2>People</h2>
-    <p style="margin-top:18px"><b>Joining:</b> Anna (NZC), Hester (Tayside), Hannah (nature-based solutions finance), and Darko and Sarah (xCO).</p>
+    <p style="margin-top:18px"><b>Joining:</b> Anna (NZC), Hester (Tayside), Hannah (nature-based solutions finance), and Darko (xCO, oceans) and Sarah (xCO adviser).</p>
     <p><b>Moving:</b> Calvin to Many-to-Many, Meggan to HDCE, Simon to Berlin multi-solving, Hannah to Strategic Researcher, and Michelle and Sophia to co-lead +Hm Consciousness.</p>
     <p><b>Leaving:</b> Theo, Arianna, and Mike. Thank you, all three, for everything you have brought, contributed, and been in these years together.</p>
     <p><b>Anniversaries:</b> Thao has been with Dm for two years.</p></div>
@@ -404,7 +407,7 @@ main a:hover{text-decoration-thickness:2px}
 <section class="band thanks"><div class="wrap">
   <div class="big">Thank you</div>
   <p style="margin-top:16px">To everyone who logged their time, reviewed a draft, hosted a session, made the tea, answered a Signals form, wrote a wiki page, or just showed up: <span id="ty" tabindex="0">thank you</span>. Rest well. See you in 2027.</p>
-  <p>With love,<br>Gurden, Eunsoo, and Annette (and Dino, aka the Dm wiki, aka Claude)</p>
+  <p>With love,<br>Gurden, Eunsoo, and Annette (and Dino, using the Dm wiki via Claude)</p>
 </div></section>
 </main>
 
@@ -439,6 +442,8 @@ const groups=[
   ['4','new initiatives on darkmatterlabs.org','Life-Ennobling Design, X0: Extraction Zero, Planetary Civics Inquiry, and RZ Studio. Website content, by date added.'],
   ['8','new partners on the website, now 186 in total','Website content, by date added.'],
   ['~25','cities and places we worked with directly, plus the 100+ in NetZeroCities','Estimate from Slack posts about city work: Girona, Lund, Gothenburg, Madrid, Dundee, Sheffield, Incheon, and others.',1],
+  ['15','xCO options and positions in the live register, xCO-01 to xCO-15','xCO’s register in Notion, September.'],
+  ['5','pieces on the xCO Substack, Civilizational Optionality','xCO’s list of external assets, Notion.'],
   ['11','long reads, each on both Medium and Substack','Medium and Substack post lists for 2026.'],
   ['71,000','visitors to darkmatterlabs.org, who opened 169,000 pages','Simple Analytics, 3 December 2025 to 2 December 2026.'],
   ['5,160','new LinkedIn followers; Instagram is at 7,798','LinkedIn page analytics, January to November; Instagram dashboard.'],
@@ -459,8 +464,8 @@ const groups=[
   ['16 · ~20','countries we live in, and roughly how many languages we speak','Countries from the team page; languages are a guess.',1]]],
  ['Our tools and machines',[
   ['10 → 28','wikis in the d.INO federation, September to October','The d.INO pages in Notion.'],
-  ['13,150','commits to Dm wikis and learning systems','Includes automated commits.'],
-  ['26%','of those commits were made by Claude','About 18 of us made the rest.'],
+  ['19,741','commits on Dm’s GitHub this year, including automated ones','GitHub commit search, 1 January to 3 December. Only repositories GitHub can search.'],
+  ['~77%','of those commits were written or co-written with Claude','10,605 list Claude as co-author and 4,608 were made by it. GitHub commit search; the two may overlap a little.',1],
   ['125','new repositories on Dm’s GitHub, 29 of them in August','Repositories visible to one account.'],
   ['65','small websites on GitHub Pages, 56 started this year','Repositories visible to one account.'],
   ['39','changes merged into darkmatterlabs.org','The site’s own repository.'],
@@ -492,8 +497,9 @@ const meet=[42,46,38,0,4,50,46,41,42,24,0,5,38,41,43,36,33,0,7,42,32,38,39,22,0,
  $('#cal').innerHTML=h}
 
 /* months */
-const months=[['January','Iyana joins as People Host. The Governance Gap Committee shares its December survey results.'],['February','The Hunch Strategy and 17 experiments launch at the first 10x100. Malik joins, and the Growth Pot opens.'],['March','The Dm Dispatch begins. Max joins. The RiskSense website goes live, and People Hosts meet in Budapest.'],['April','The Planetary Compendium wins an Honorary Mention at Prix Ars Electronica. Bloomberg CityLab comes to Madrid.'],['May','medulla, our Berlin home, opens on 1 May. The second 10x100 tells the story of Dm’s four seasons, from 2016 to now.'],['June','Eunsoo becomes Change Orchestrator. Louise and Helen join. The xCO website launches, and Many-to-Many gathers 60 people in Sheffield.'],['July','RiskSense becomes the Risk Intelligence Lab. Civic Ledger launches. Baby Otis arrives.'],['August','The first Steward constellation forms from 39 nominations. RZ Studio Ltd is incorporated.'],['September','Rob retires, the first person ever to retire from Dm. RZ Studio becomes our first spin-in. The Governance Gap Committee disbands and the work is carried on through the Change Orchestration process held by the Change Orchestrator and new experiment leads, and the website gets an alumni section.'],['October','Homes England commissions HDCE. Clean Language sessions begin, the Stewards kick off, and the wiki federation reaches 28.'],['November','The last 10x100 of the year. Change orchestration’s second cycle is extended to January. Collaborative proposals go in.'],['December','NetZeroCities’ next grant agreement is signed, on schedule. Berlin and London celebrate. You read this.']];
-$('#monthList').innerHTML=months.map(([m,t])=>`<li><b>${m}</b><span>${esc(t)}</span></li>`).join('');
+const months=[['January','Iyana joins as People Host. The Governance Gap Committee shares its December survey results.'],['February','The Hunch Strategy and 17 experiments launch at the first 10x100. Malik joins, and the Growth Pot opens.'],['March','The Dm Dispatch begins. Max joins. The RiskSense website goes live, and People Hosts meet in Budapest.'],['April','The Planetary Compendium wins an Honorary Mention at Prix Ars Electronica. Bloomberg CityLab comes to Madrid.'],['May','medulla, our Berlin home, opens on 1 May. The second 10x100 tells the story of Dm’s four seasons, from 2016 to now.'],['June','Eunsoo becomes Change Orchestrator. Louise and Helen join. The xCO website launches, and Many-to-Many gathers 60 people in Sheffield.'],['July','RiskSense becomes the Risk Intelligence Lab. Civic Ledger launches. Baby Otis arrives.'],['August','The first Steward constellation forms from 39 nominations. RZ Studio Ltd is incorporated. The xCO team wiki starts with 579 pages.'],['September','Rob retires, the first person ever to retire from Dm. RZ Studio becomes our first spin-in. The Governance Gap Committee disbands and the work is carried on through the Change Orchestration process held by the Change Orchestrator and new experiment leads, and the website gets an alumni section.'],['October','Homes England commissions HDCE. Clean Language sessions begin, the Stewards kick off, and the wiki federation reaches 28. xCO’s whistle-stop tour in Berlin hears from six options and positions.'],['November','The last 10x100 of the year. Change orchestration’s second cycle is extended to January. Collaborative proposals go in.'],['December','NetZeroCities’ next grant agreement is signed, on schedule. Berlin and London celebrate. You read this.']];
+const issueOf={March:1,April:2,May:3,June:4,July:5,August:6,September:7,October:8};
+$('#monthList').innerHTML=months.map(([m,t])=>`<li><b>${m}</b><span>${esc(t)}${issueOf[m]?` <a class="iss" href="https://dark-matter-labs.github.io/dm-newsletter/dispatch${issueOf[m]}">Issue #${issueOf[m]}</a>`:''}</span></li>`).join('');
 
 /* next */
 const next=[['Around 4 December','Two-factor sign-in becomes mandatory on Google'],['4 December','Berlin ‘Wrap & Unwind’ at medulla'],['8 and 16 December','Last change orchestration learning sessions'],['10 December','London end-of-year celebration, Hackney'],['Mid-January','Change orchestration baseline survey'],['19 and 28 January','OAK reporting clinics'],['End of January','Cycle-two experiments end'],['4 February','The first 10x100 of 2027'],['19 February','Final 2026 OAK reports due'],['Early March','The next change orchestration cycle begins']];
@@ -511,7 +517,7 @@ document.querySelectorAll('.light').forEach(b=>b.onclick=()=>{b.setAttribute('ar
  el.addEventListener('pointerenter',run);el.addEventListener('pointerleave',stop);el.addEventListener('focus',run);el.addEventListener('blur',stop)}
 
 /* dino */
-$('#dino').onclick=()=>secret('dino','🦕 13,150 commits this year. I remember every one.');
+$('#dino').onclick=()=>secret('dino','🦕 19,741 commits this year. I helped with about three in four.');
 
 /* archive */
 $('#issueBtn').onclick=e=>{e.stopPropagation();secret('archive');openDlg(`<h3>The Dispatch so far</h3><p>Issues #1 to #8, from March to October.</p><div class="covers">${['March','April','May','June','July','August','September','October'].map((m,i)=>`<a href="/dm-newsletter/dispatch${i+1}"><b>#${i+1}</b><span>${m} 2026</span></a>`).join('')}</div>`)};
