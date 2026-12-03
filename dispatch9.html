@@ -9,7 +9,7 @@
 <style>
 /* VOICE occasion: an end-of-year letter to colleagues, warm but exact, Dm's own monochrome with one lilac
    IDEA a winter night over a ten-year-old studio: the masthead is a live map of where we are, day and night
-   PICTURE a giant "10" in the night band, our 17 places lit by the real sun, New Year rolling round them
+   PICTURE a giant "10" in the night band, our 30 places lit by the real sun, New Year rolling round them
    COLOUR Dm black #111112 night bands, white paper, Dm lilac #a28cc6 as the one accent, pale lilac fields
    TYPE Saans, Dm's own face: Medium for display and figures, Regular for text
    LAYOUT laptop: title and figures left, the 10 right, the map across the band; phone: title, 10, figures */
@@ -244,10 +244,10 @@ main a:hover{text-decoration-thickness:2px}
         <p class="sub">The year has gone in a flash, or was too slow at times. Here’s the final Dispatch of the year, looking back in numbers and stories.</p>
         <div class="heads">
           <div><div class="big">67+</div><span>of us</span></div>
-          <div><div class="big">17</div><span>places we live and work, from Vancouver to Seoul</span></div>
+          <div><div class="big">30</div><span>towns and cities we live in, from Vancouver to Seoul</span></div>
           <div><div class="big">56</div><span>alumni who helped get us here</span></div>
         </div>
-        <p class="placesline">London · Berlin · Barcelona · the Netherlands · Belgium · Denmark · Sweden · Poland · Hungary · Italy · Mumbai · Taiwan · Seoul · Vancouver · Montréal · New York · São Paulo</p>
+        <p class="placesline">London · Edinburgh · Manchester · Holyhead · Rye · Berlin · Heilbronn · Rostock · Barcelona · Madrid · Girona · Murcia · Amsterdam · Rotterdam · Eindhoven · Antwerp · Copenhagen · Stockholm · Malmö · Poznań · Budapest · Treviso · Mumbai · Chiayi · Seoul · Vancouver · Montréal · New York · Baltimore · São Paulo</p>
       </div>
       <div class="ten" aria-label="10 years">10<small>years since five people started Dm in London</small></div>
     </div>
@@ -453,8 +453,8 @@ main a:hover{text-decoration-thickness:2px}
 </div></section>
 
 <section class="band dark" id="around"><div class="wrap">
-  <h2>Day and night across Dm’s 17 places</h2>
-    <div class="map" id="map" tabindex="0" role="img" aria-label="A map of the 17 places where people at Dm live, with day and night as they are now. Left and right arrow keys move the sun."><canvas id="mapc"></canvas><div class="maptip" id="maptip" hidden></div></div>
+  <h2>Day and night across Dm’s 30 places</h2>
+    <div class="map" id="map" tabindex="0" role="img" aria-label="A map of the 30 towns and cities where people at Dm live, with day and night as they are now. Left and right arrow keys move the sun."><canvas id="mapc"></canvas><div class="maptip" id="maptip" hidden></div></div>
     <div class="mapbar"><span id="mapnow" aria-live="polite"></span><span class="mapbtns"><button class="chip" id="nowBtn" hidden>Back to now</button><button class="chip" id="nyBtn">Ring in 2027 around Dm</button></span></div>
     <p class="maphint">Drag across the map to move the sun. Tap a place to see the time there.</p>
 </div></section>
@@ -606,9 +606,9 @@ $('#sendForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#oneT
   k=(e.key===kon[k]||e.key.toLowerCase()===kon[k])?k+1:(e.key===kon[0]?1:0);
   if(k===kon.length){k=0;document.body.classList.toggle('disco');secret('disco','Mini disco rave. Press the code again to stop.')}})}
 
-/* Dm right now: our 17 places, with day and night as they are, and New Year rolling round */
+/* Dm right now: our 30 places, with day and night as they are, and New Year rolling round */
 {const R=Math.PI/180,map=$('#map'),cv=$('#mapc'),ctx=cv.getContext('2d'),tip=$('#maptip'),cap=$('#mapnow');
- const places=[['London','Europe/London',-0.13,51.5],['Berlin','Europe/Berlin',13.4,52.5],['Barcelona','Europe/Madrid',2.17,41.4],['the Netherlands','Europe/Amsterdam',4.9,52.37],['Belgium','Europe/Brussels',4.35,50.85],['Denmark','Europe/Copenhagen',12.57,55.68],['Sweden','Europe/Stockholm',18.07,59.33],['Poland','Europe/Warsaw',21,52.2],['Hungary','Europe/Budapest',19.04,47.5],['Italy','Europe/Rome',12.5,41.9],['Seoul','Asia/Seoul',127,37.57],['Taiwan','Asia/Taipei',121.5,25.03],['Mumbai','Asia/Kolkata',72.88,19.08],['Vancouver','America/Vancouver',-123.1,49.28],['Montréal','America/Toronto',-73.57,45.5],['New York','America/New_York',-74,40.71],['São Paulo','America/Sao_Paulo',-46.63,-23.55]];
+ const places=[['London','Europe/London',-0.13,51.51],['Edinburgh','Europe/London',-3.19,55.95],['Manchester','Europe/London',-2.24,53.48],['Holyhead','Europe/London',-4.63,53.31],['Rye','Europe/London',0.73,50.95],['Berlin','Europe/Berlin',13.4,52.52],['Heilbronn','Europe/Berlin',9.22,49.14],['Rostock','Europe/Berlin',12.1,54.09],['Barcelona','Europe/Madrid',2.17,41.39],['Madrid','Europe/Madrid',-3.7,40.42],['Girona','Europe/Madrid',2.82,41.98],['Murcia','Europe/Madrid',-1.13,37.99],['Amsterdam','Europe/Amsterdam',4.9,52.37],['Rotterdam','Europe/Amsterdam',4.48,51.92],['Eindhoven','Europe/Amsterdam',5.47,51.44],['Antwerp','Europe/Brussels',4.4,51.22],['Copenhagen','Europe/Copenhagen',12.57,55.68],['Stockholm','Europe/Stockholm',18.07,59.33],['Malmö','Europe/Stockholm',13.0,55.6],['Poznań','Europe/Warsaw',16.93,52.41],['Budapest','Europe/Budapest',19.04,47.5],['Treviso','Europe/Rome',12.24,45.67],['Mumbai','Asia/Kolkata',72.88,19.08],['Chiayi','Asia/Taipei',120.45,23.48],['Seoul','Asia/Seoul',126.98,37.57],['Vancouver','America/Vancouver',-123.12,49.28],['Montréal','America/Toronto',-73.57,45.5],['New York','America/New_York',-74.0,40.71],['Baltimore','America/New_York',-76.61,39.29],['São Paulo','America/Sao_Paulo',-46.63,-23.55]];
  const L0=-135,L1=140,A0=-35,A1=68;let W=0,H=0,shift=0,nyT=null,playing=false,bursts=[],visited=[],raf=0,down=null;
  const xy=(lon,lat)=>[(lon-L0)/(L1-L0)*W,(A1-lat)/(A1-A0)*H];
  const fmts={};const local=(tz,t)=>(fmts[tz]=fmts[tz]||new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'})).format(t);
@@ -626,12 +626,12 @@ $('#sendForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#oneT
   let dark=0;places.forEach(p=>{const[x,y]=xy(p[2],p[3]),day=alt(p[3],p[2],s)>0;if(!day)dark++;ctx.beginPath();ctx.arc(x,y,day?3.6:3,0,7);ctx.fillStyle=day?'#f2c14e':'#c3b1e2';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=day?6:12;ctx.fill();ctx.shadowBlur=0});
   ctx.shadowBlur=0;ctx.font='12px Saans,system-ui,sans-serif';ctx.fillStyle='#b9b3c4';ctx.textBaseline='middle';
   {const lab=(t,lon,lat,al='left',dx=8,dy=0)=>{const[x,y]=xy(lon,lat);ctx.textAlign=al;ctx.fillText(t,x+dx,y+dy)};
-   if(W>=520){[['Vancouver',-123.1,49.28],['Montréal',-73.57,45.5],['Seoul',127,37.57],['Taiwan',121.5,25.03],['Mumbai',72.88,19.08],['São Paulo',-46.63,-23.55]].forEach(([t,a,b])=>lab(t,a,b));lab('New York',-74,40.71,'left',8,4)}
-   lab(W>=520?'10 places in Europe':'Europe',-6,55,'right',-4,0)}
+   if(W>=520){[['Vancouver',-123.12,49.28],['Montréal',-73.57,45.5],['Seoul',126.98,37.57],['Chiayi',120.45,23.48],['Mumbai',72.88,19.08],['São Paulo',-46.63,-23.55]].forEach(([t,a,b])=>lab(t,a,b));lab('New York, Baltimore',-74,40.71,'left',8,5)}
+   lab(W>=520?'22 places in Europe':'Europe',-9,55,'right',-6,0)}
   const pn=performance.now();bursts=bursts.filter(b=>pn-b.b<1500);bursts.forEach(b=>{const a=(pn-b.b)/1500,r=6+a*30;ctx.lineWidth=1.6;for(let k=0;k<14;k++){const g=k/14*Math.PI*2+b.r;ctx.strokeStyle=k%2?`rgba(242,193,78,${1-a})`:`rgba(195,177,226,${1-a})`;ctx.beginPath();ctx.moveTo(b.x+Math.cos(g)*r*.55,b.y+Math.sin(g)*r*.55);ctx.lineTo(b.x+Math.cos(g)*r,b.y+Math.sin(g)*r);ctx.stroke()}});
   if(nyT==null){const n=Math.round(Math.abs(shift)),hrs=`${n>10?n:words[n].toLowerCase()} hour${n===1?'':'s'}`;
    const lead=n===0?'Right now it is':shift>0?`In ${hrs} it will be`:`${hrs[0].toUpperCase()+hrs.slice(1)} ago it was`;
-   cap.textContent=`${lead} ${local('Europe/London',t)} in London and ${local('Asia/Seoul',t)} in Seoul. ${dark?`${say(dark)} of our 17 places ${dark===1?'is':'are'}`:'None of our 17 places is'} in the dark.`}};
+   cap.textContent=`${lead} ${local('Europe/London',t)} in London and ${local('Asia/Seoul',t)} in Seoul. ${dark?`${say(dark)} of our 30 places ${dark===1?'is':'are'}`:'None of our 30 places is'} in the dark.`}};
  const loop=()=>{draw();raf=(playing||bursts.length)?requestAnimationFrame(loop):0};const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
  new ResizeObserver(()=>{const r=devicePixelRatio||1;W=map.clientWidth;H=map.clientHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);draw()}).observe(map);
  setInterval(()=>{if(!raf)draw()},30000);
@@ -640,7 +640,7 @@ $('#sendForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#oneT
  const setShift=h=>{shift=Math.max(-24,Math.min(24,h));$('#nowBtn').hidden=!Math.round(shift);tip.hidden=true;draw()};
  map.addEventListener('pointerdown',e=>{if(playing)return;down={x:e.clientX,s:shift,moved:0};map.setPointerCapture(e.pointerId)});
  map.addEventListener('pointermove',e=>{if(!down){show(near(e));return}const dx=e.clientX-down.x;down.moved=Math.max(down.moved,Math.abs(dx));if(down.moved>6){if(nyT!=null)nyT=null;setShift(down.s+dx/W*24)}});
- map.addEventListener('pointerup',e=>{if(down&&down.moved<=6){const i=near(e);show(i);if(i>=0&&visited[visited.length-1]!==i){visited.push(i);draw();if(new Set(visited).size===places.length)secret('connect','You joined up all 17 places. That is all of us.')}}down=null});
+ map.addEventListener('pointerup',e=>{if(down&&down.moved<=6){const i=near(e);show(i);if(i>=0&&visited[visited.length-1]!==i){visited.push(i);draw();if(new Set(visited).size===places.length)secret('connect','You joined up all 30 places. That is all of us.')}}down=null});
  map.addEventListener('pointercancel',()=>{down=null});
  map.addEventListener('pointerleave',()=>{if(!down)tip.hidden=true});
  map.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'||playing)return;e.preventDefault();nyT=null;setShift(Math.round(shift)+(e.key==='ArrowRight'?1:-1))});
@@ -650,8 +650,8 @@ $('#sendForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#oneT
  $('#nyBtn').onclick=()=>{if(playing)return;playing=true;tip.hidden=true;$('#nyBtn').disabled=true;$('#nowBtn').hidden=true;
   const T0=Math.min(...mids)-40*6e4,T1=Math.max(...mids)+40*6e4,dur=reduced?7000:15000,st=performance.now(),rung=new Set();
   const step=()=>{const k=Math.min(1,(performance.now()-st)/dur);nyT=T0+(T1-T0)*k;
-   mids.forEach((m,i)=>{if(nyT>=m&&!rung.has(i)){rung.add(i);const[x,y]=xy(places[i][2],places[i][3]);bursts.push({x,y,b:performance.now(),r:Math.random()});cap.textContent=`Happy 2027, ${places[i][0]}. (${rung.size} of 17)`}});
-   if(k<1)requestAnimationFrame(step);else{playing=false;$('#nyBtn').disabled=false;$('#nowBtn').hidden=false;cap.textContent='2027 has reached all 17 places. Seoul got there first and Vancouver last, 17 hours later.'}kick()};
+   mids.forEach((m,i)=>{if(nyT>=m&&!rung.has(i)){rung.add(i);const[x,y]=xy(places[i][2],places[i][3]);bursts.push({x,y,b:performance.now(),r:Math.random()});cap.textContent=`Happy 2027, ${places[i][0]}. (${rung.size} of 30)`}});
+   if(k<1)requestAnimationFrame(step);else{playing=false;$('#nyBtn').disabled=false;$('#nowBtn').hidden=false;cap.textContent='2027 has reached all 30 places. Seoul got there first and Vancouver last, 17 hours later.'}kick()};
   requestAnimationFrame(step)};
 }
 
