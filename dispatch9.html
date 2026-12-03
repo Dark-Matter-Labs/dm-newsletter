@@ -94,10 +94,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cal{display:grid;grid-template-columns:2.2em repeat(26,minmax(0,1fr));gap:2px;font-size:12px}
 .cal i{aspect-ratio:1;border-radius:2px;display:block}
 .cal span{color:var(--soft);line-height:1}
-.dumb{position:relative;height:56px;margin:8px 0}
-.dumb .line{position:absolute;top:26px;height:4px;background:var(--lilac);border-radius:2px}
-.dumb .dot{position:absolute;top:18px;width:20px;height:20px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
-.dumb .lab{position:absolute;top:-4px;font-weight:700;font-size:20px;transform:translateX(-50%);white-space:nowrap}
+.dumb{position:relative;height:66px;margin:8px 0}
+.dumb .line{position:absolute;top:40px;height:4px;background:var(--lilac);border-radius:2px}
+.dumb .dot{position:absolute;top:32px;width:20px;height:20px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+.dumb .lab{position:absolute;top:-6px;font-weight:700;font-size:20px;transform:translateX(-50%);white-space:nowrap}
 .stack{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:6px 0 10px}
 .stack i{display:flex;align-items:center;padding-left:8px;font-size:13px;font-style:normal;font-weight:600;white-space:nowrap;overflow:hidden}
 /* months */
@@ -167,7 +167,7 @@ body.disco{animation:disco 1.2s linear infinite}
 .maptip{position:absolute;pointer-events:none;background:#111112;color:#fff;border:1px solid var(--lilac);border-radius:8px;padding:3px 8px;font-size:13px;white-space:nowrap;transform:translate(-50%,-140%)}
 .mapbar{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-top:12px;color:#e9e5ef;font-size:15px}
 .mapbtns{display:flex;gap:8px;flex-wrap:wrap}
-.maphint{color:#8f8a99;font-size:13px;margin:8px 0 0}
+.maphint{color:#b9b3c4;font-size:14px;margin:8px 0 0}
 .cal i.now{outline:2px solid var(--lilac);outline-offset:0}
 .cal i[data-v="0"]{cursor:pointer}
 #hear{margin-top:12px}
@@ -216,7 +216,11 @@ main a:hover{text-decoration-thickness:2px}
 .cracker:hover .half{filter:brightness(1.12)}
 }
 @media(prefers-reduced-motion:reduce){.card,.light,.pill,.dino svg,.toc a{transition:none}.card:hover,.light:hover,.pill:hover{transform:none}.dino:hover svg{transform:none}}
-@media(max-width:600px){.card{height:196px}.face{padding:12px}.card .what{font-size:13.5px}.ten{text-align:left}.hbar{grid-template-columns:6em minmax(0,1fr) auto}.covers{grid-template-columns:repeat(2,minmax(0,1fr))}td{padding:7px 4px}}
+.fp-key{display:none;list-style:none;padding:0;margin:12px 0 0;font-size:14px}
+.fp-key li{display:flex;gap:10px;align-items:center;margin:6px 0}
+.fp-key i{width:14px;height:14px;border-radius:2px;flex:none}
+@media(max-width:600px){.heads{grid-template-columns:1fr;gap:12px}.heads>div{display:grid;grid-template-columns:11.2em 1fr;gap:14px;align-items:baseline}.heads .big{font-size:30px}.heads span{margin-top:0}.ten{font-size:140px}.fp-key{display:block}.chart svg .lg{display:none}.months li{grid-template-columns:1fr;gap:2px}.months b{font-size:22px}td:first-child{padding-right:16px}.issue,.chip{padding:6px 12px}.how summary{padding:8px 0}.cards{gap:10px}.card .big{font-size:32px}.card .big.long{font-size:25px}}
+@media(max-width:600px){.card{height:160px}.face{padding:12px}.card .what{font-size:13.5px}.ten{text-align:left}.hbar{grid-template-columns:6em minmax(0,1fr) auto}.covers{grid-template-columns:repeat(2,minmax(0,1fr))}td{padding:7px 4px}}
 </style>
 </head>
 <body>
@@ -313,7 +317,7 @@ main a:hover{text-decoration-thickness:2px}
       <p>This is the first time we have tried to add up our footprint. Every number here is rough, and some are estimates.</p>
       <p>Google Workspace reports its own share: 277 kg of CO₂e from November 2025 to October 2026, about half of it from Drive, Docs, Sheets, and Slides. October was 29% lower than September. Our website added about 13.5 kg, roughly what an average car puts out over 80 km.</p>
       <p>Our AI use is harder to see. Thousands of Claude Code pull requests and Claude conversations, plus meeting notes and other AI tools, come to something like 600 kWh of electricity, or about 200 kg. The true figure could be a quarter of that, or five times as much.</p>
-      <p>Travel is the big one. Perk, our travel booking tool, logged 163 trips by 39 of us this year, for 25.5 tonnes of CO₂e: 23.8 tonnes from flights, 0.9 from hotels, and 0.8 from trains. That is about half of last year’s total, when we last gathered as a whole team. It is also a floor. Some of our travel is booked outside Perk, including many train journeys, and Perk’s figures appear to leave out the extra warming from flying at altitude, which would take flights to nearer 45 tonnes <span class="est">est.</span>. Either way, travel is at least 98% of everything counted here. A single return flight from London to Seoul, two to three tonnes, outweighs seven years of our Google Workspace use.</p>
+      <p>Travel is the big one. Perk, our travel booking tool, logged 163 trips by 39 of us this year, for 25.5 tonnes of CO₂e: 23.8 tonnes from flights, 0.9 from hotels, and 0.8 from trains. That is about half of last year’s total, when we last gathered as a whole team. It is also a floor. Some of our travel is booked outside Perk, including many train journeys, and Perk’s figures appear to leave out the extra warming from flying at altitude, which would take flights to nearer 45 tonnes <span class="est">est.</span> Either way, travel is at least 98% of everything counted here. A single return flight from London to Seoul, two to three tonnes, outweighs seven years of our Google Workspace use.</p>
       <details class="how"><summary>How we got these numbers</summary><ul>
         <li><b>Google Workspace:</b> Google’s own carbon footprint report, location-based, November 2025 to October 2026.</li>
         <li><b>Website:</b> the Sustainable Web Design model, about 0.08 g per homepage view across 169,000 pageviews.</li>
@@ -325,15 +329,16 @@ main a:hover{text-decoration-thickness:2px}
         <svg viewBox="0 0 470 300" width="100%" role="img" aria-label="Squares drawn to scale: travel booked through Perk 25.5 tonnes, including trains 0.8 and hotels 0.9 tonnes; Google Workspace 277 kg; AI about 200 kg; website 13.5 kg">
           <rect x="0" y="10" width="280" height="280" rx="3" style="fill:var(--ink)"/>
           <text x="16" y="44" style="fill:var(--bg);font-size:24px;font-weight:600">Travel</text>
-          <text x="16" y="66" style="fill:var(--bg);font-size:15px">25.5 tonnes, booked through Perk</text>
+          <text class="lg" x="16" y="66" style="fill:var(--bg);font-size:15px">25.5 tonnes, booked through Perk</text>
           <rect x="159.8" y="231.0" width="49.0" height="49.0" style="fill:none;stroke:var(--lilac);stroke-width:2"/>
           <rect x="216.8" y="226.8" width="53.2" height="53.2" style="fill:none;stroke:var(--lilac);stroke-width:2"/>
-          <text x="184.3" y="223.0" text-anchor="middle" style="fill:var(--bg);font-size:13px">trains</text>
-          <text x="243.4" y="218.8" text-anchor="middle" style="fill:var(--bg);font-size:13px">hotels</text>
-          <rect x="296" y="150" width="29.2" height="29.2" style="fill:var(--lilac)"/><text x="336" y="160" style="fill:var(--ink);font-size:14px;font-weight:600">Google Workspace<tspan x="336" dy="16" style="font-weight:400">277 kg</tspan></text>
-          <rect x="296" y="205" width="24.8" height="24.8" style="fill:var(--lilac)"/><text x="336" y="214" style="fill:var(--ink);font-size:14px;font-weight:600">AI<tspan x="336" dy="16" style="font-weight:400">~200 kg (est.)</tspan></text>
-          <rect x="296" y="268" width="6.4" height="6.4" style="fill:var(--lilac)"/><text x="336" y="274" style="fill:var(--ink);font-size:14px;font-weight:600">Website<tspan x="336" dy="16" style="font-weight:400">13.5 kg</tspan></text>
+          <text x="184.3" y="223.0" text-anchor="middle" class="lg" style="fill:var(--bg);font-size:13px">trains</text>
+          <text x="243.4" y="218.8" text-anchor="middle" class="lg" style="fill:var(--bg);font-size:13px">hotels</text>
+          <rect x="296" y="150" width="29.2" height="29.2" style="fill:var(--lilac)"/><text class="lg" x="336" y="160" style="fill:var(--ink);font-size:14px;font-weight:600">Google Workspace<tspan x="336" dy="16" style="font-weight:400">277 kg</tspan></text>
+          <rect x="296" y="205" width="24.8" height="24.8" style="fill:var(--lilac)"/><text class="lg" x="336" y="214" style="fill:var(--ink);font-size:14px;font-weight:600">AI<tspan x="336" dy="16" style="font-weight:400">~200 kg (est.)</tspan></text>
+          <rect x="296" y="268" width="6.4" height="6.4" style="fill:var(--lilac)"/><text class="lg" x="336" y="274" style="fill:var(--ink);font-size:14px;font-weight:600">Website<tspan x="336" dy="16" style="font-weight:400">13.5 kg</tspan></text>
         </svg>
+        <ul class="fp-key"><li><i style="background:var(--ink)"></i>Travel, booked through Perk: 25.5 tonnes</li><li><i style="border:2px solid var(--lilac)"></i>Inside it: hotels 0.9 t, trains 0.8 t</li><li><i style="background:var(--lilac)"></i>Google Workspace: 277 kg</li><li><i style="background:var(--lilac)"></i>AI: ~200 kg (est.)</li><li><i style="background:var(--lilac)"></i>Website: 13.5 kg</li></ul>
         <p class="note">Areas are to scale. Workspace, AI, and the website together come to about 2% of the travel booked through Perk, which is itself a floor.</p></div></article>
   </div>
 </div></section>
@@ -379,7 +384,8 @@ main a:hover{text-decoration-thickness:2px}
 <section class="band holiday" id="holiday"><div class="aurora"></div><div class="wrap two">
   <div><h2>Before the break</h2>
     <h3 style="margin-top:22px">A letter to 2036</h3>
-    <p>Dm turns 20 in 2036. If you like, write a few lines to whoever is here then. The letters will be sealed and opened at the 20th anniversary.</p></div>
+    <p>Dm turns 20 in 2036. If you like, write a few lines to whoever is here then. The letters will be sealed and opened at the 20th anniversary.</p>
+    <button class="pill ghost" id="letterBtn" type="button">Write your letter</button></div>
   <div><h3>Winter around Dm</h3><p class="soft">Light one for each festival you mark.</p><div class="lights" id="lights"></div></div>
 </div>
 <div class="wrap crack-wrap"><h3>Pull a cracker</h3>
@@ -391,7 +397,7 @@ main a:hover{text-decoration-thickness:2px}
 
 <section class="band" id="next" style="background:var(--field)"><div class="wrap two">
   <div><h2>What’s next</h2><div class="scroll" style="margin-top:18px"><table id="nextTable"></table></div></div>
-  <div><h3>A few asks before the break</h3><ul class="asks"><li>Log your time in Streamtime, all the way to 31 December.</li><li>Upload your receipts to Dext — we had £14,000 worth of unprocessed expenses!</li><li>Turn on two-factor sign-in for Google before it is enforced.</li><li>Send one word, sentence, or picture back.</li><li><a href="https://form.typeform.com/to/qUjAAXiJ" target="_blank" rel="noopener">Send in a signal</a> that you are sensing, for the Health Keepers to review every 2 weeks.</li><li>Tag anything for January’s issue with #addtonewsletter.</li></ul>
+  <div><h3>A few asks before the break</h3><ul class="asks"><li>Log your time in Streamtime, all the way to 31 December.</li><li>Upload your receipts to Dext — we had £14,000 worth of unprocessed expenses!</li><li>Turn on two-factor sign-in for Google before it is enforced.</li><li>Send one word, sentence, or picture back.</li><li><a href="https://form.typeform.com/to/qUjAAXiJ" target="_blank" rel="noopener">Send in a signal</a> that you are sensing, for the Health Keepers to review every two weeks.</li><li>Tag anything for January’s issue with #addtonewsletter.</li></ul>
   <h3 style="margin-top:24px">In Issue #10</h3><ul class="asks"><li>Dm’s 2026, in our own words</li><li>First steps on the OAK-funded work</li><li>October and November results</li><li>What the change orchestration review finds</li></ul></div>
 </div></section>
 
@@ -511,6 +517,7 @@ $('#dino').onclick=()=>secret('dino','🦕 13,150 commits this year. I remember 
 $('#issueBtn').onclick=e=>{e.stopPropagation();secret('archive');openDlg(`<h3>The Dispatch so far</h3><p>Issues #1 to #8, from March to October.</p><div class="covers">${['March','April','May','June','July','August','September','October'].map((m,i)=>`<a href="/dm-newsletter/dispatch${i+1}"><b>#${i+1}</b><span>${m} 2026</span></a>`).join('')}</div>`)};
 
 /* time capsule */
+$('#letterBtn').onclick=()=>$('#lockBtn').click();
 $('#lockBtn').onclick=()=>{let saved='';try{saved=localStorage.getItem('dm2036')||''}catch(e){}
  openDlg(`<h3>A letter to 2036</h3><p>Write to whoever is at Dm when it turns 20. It stays in your browser only.</p><textarea id="cap" style="width:100%;min-height:140px;font:16px/1.5 inherit;font-family:inherit;padding:10px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)">${esc(saved)}</textarea><p id="capNote" class="soft" style="font-size:14px"></p>`);
  $('#cap').addEventListener('input',e=>{try{localStorage.setItem('dm2036',e.target.value);$('#capNote').textContent='Kept in this browser.'}catch(err){$('#capNote').textContent='This browser will not keep it, so copy it somewhere safe.'}})};
