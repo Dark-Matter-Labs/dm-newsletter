@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Dm Dispatch — November / December 2026 — Issue #9</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion: an end-of-year letter to colleagues, warm but exact, Dm's own monochrome with one lilac
+   IDEA a winter night over a ten-year-old studio: the masthead is a live map of where we are, day and night
+   PICTURE a giant "10" in the night band, our 17 places lit by the real sun, New Year rolling round them
+   COLOUR Dm black #111112 night bands, white paper, Dm lilac #a28cc6 as the one accent, pale lilac fields
+   TYPE Saans, Dm's own face: Medium for display and figures, Regular for text
+   LAYOUT laptop: title and figures left, the 10 right, the map across the band; phone: title, 10, figures */
+@font-face{font-family:Saans;src:url(https://dm-style-guide.vercel.app/assets/fonts/SaansRegular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Saans;src:url(https://dm-style-guide.vercel.app/assets/fonts/SaansMedium.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111112);--ink:light-dark(#111112,#f1f0f3);--soft:light-dark(#585858,#a8a8a8);--rule:light-dark(#e2e2e2,#2d2b31);--field:light-dark(#f1ecf8,#1c1922);--lilac:#a28cc6;--lilac-ink:light-dark(#5e4391,#c3b1e2);--night:#111112}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Saans,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lilac-ink)}
+h1,h2,h3,.big{font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(40px,6.4vw,84px);letter-spacing:-.03em}
+h3{font-size:26px;margin-bottom:10px}
+p{margin:0 0 14px;max-width:68ch}
+button{font:inherit;color:inherit;cursor:pointer}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.lede{color:var(--soft);margin-top:10px;max-width:60ch}
+.draft{background:var(--lilac);color:#111112;font-size:14px;padding:8px max(5vw,16px);text-align:center;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+/* masthead */
+.mast{position:relative;background:var(--night);color:#f4f2f7;overflow:hidden}
+.mast .wrap{position:relative}
+.topline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;font-size:15px;color:#c9c4d3}
+.topline b{color:#fff;font-size:18px;letter-spacing:-.01em}
+.issue{background:none;border:1px solid #4a4652;border-radius:99px;padding:2px 10px;color:#fff}
+.issue:hover,.issue:focus-visible{border-color:var(--lilac)}
+.hero{display:grid;gap:24px;margin-top:clamp(28px,5vw,64px);align-items:end}
+.hero h1{font-size:clamp(54px,9vw,136px);letter-spacing:-.035em;color:#fff}
+.hero .sub{color:#c9c4d3;margin-top:14px;font-size:18px}
+.ten{font-weight:700;font-size:clamp(180px,30vw,380px);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px var(--lilac);text-align:right;user-select:none}
+.ten small{display:block;-webkit-text-stroke:0;color:#c9c4d3;font-size:15px;letter-spacing:0;line-height:1.4;font-weight:400;margin-top:14px;}
+.heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin-top:32px;border-top:1px solid #34313a;padding-top:20px}
+.heads .big{font-size:clamp(30px,3.6vw,44px);color:#fff;white-space:nowrap}
+.heads span{display:block;color:#c9c4d3;font-size:14px;margin-top:6px}
+.chip:disabled{opacity:.5;cursor:default}
+.chip:hover:not(:disabled){border-color:var(--lilac);color:#fff}
+.chip{background:none;border:1px solid #4a4652;border-radius:99px;padding:2px 10px;color:#c9c4d3}
+@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr}}
+/* letter */
+.letter{display:grid;gap:32px}
+.letter h2{margin-bottom:18px}
+.toc{border-left:2px solid var(--lilac);padding-left:18px;align-self:start}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:5px 0;border-bottom:1px solid var(--rule)}
+.toc a:hover{color:var(--lilac-ink)}
+@media(min-width:860px){.letter{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px}}
+/* cards */
+.group{margin-top:36px}
+.group h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,45%),1fr));gap:12px}
+.card{perspective:900px;height:178px;border:0;padding:0;background:none;text-align:left}
+.face{position:absolute;inset:0;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;transition:transform .5s ease}
+.card{position:relative}
+.front{background:var(--bg);box-shadow:inset 0 0 0 1px var(--rule)}
+.back{background:var(--night);box-shadow:inset 0 0 0 1px #34313a;color:#e9e5ef;transform:rotateY(180deg);font-size:14px;line-height:1.45}
+.card[aria-pressed=true] .front{transform:rotateY(-180deg)}
+.card[aria-pressed=true] .back{transform:rotateY(0)}
+.card .big{font-size:clamp(34px,3.4vw,44px);white-space:nowrap}
+.card .big.long{font-size:clamp(26px,2.4vw,32px)}
+.card .what{font-size:14.5px;line-height:1.35}
+.card:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:14px}
+.est{display:inline-block;font-size:12px;font-weight:600;background:var(--lilac);color:#111112;border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:middle;letter-spacing:0}
+.flip-hint{color:var(--soft);font-size:14px;margin-top:6px}
+.secret-msg{position:absolute;inset:auto 10px 10px 10px;background:#111112;color:#fff;border-radius:10px;padding:8px 10px;font-size:13.5px}
+/* stories */
+.stories{display:grid;gap:56px;margin-top:20px}
+.story{display:grid;gap:28px;border-top:1px solid var(--rule);padding-top:28px}
+.story h3{font-size:clamp(30px,3.6vw,48px);margin-bottom:16px}
+@media(min-width:860px){.story{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px}}
+.chart{background:var(--field);border-radius:14px;padding:18px;align-self:start}
+.chart h4{margin:0 0 12px;font-size:17px;font-weight:600}
+.chart .note{font-size:13px;color:var(--soft);margin-top:10px}
+.hbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.hbar i{display:block;height:14px;background:var(--ink);border-radius:3px}
+.hbar.hi i{background:var(--lilac)}
+.hbar b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px;align-items:end;height:170px}
+.cols div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12.5px;gap:4px}
+.cols i{display:block;width:100%;background:var(--ink);border-radius:3px 3px 0 0}
+.cols .hi i{background:var(--lilac)}
+.cal{display:grid;grid-template-columns:2.2em repeat(26,minmax(0,1fr));gap:2px;font-size:12px}
+.cal i{aspect-ratio:1;border-radius:2px;display:block}
+.cal span{color:var(--soft);line-height:1}
+.dumb{position:relative;height:56px;margin:8px 0}
+.dumb .line{position:absolute;top:26px;height:4px;background:var(--lilac);border-radius:2px}
+.dumb .dot{position:absolute;top:18px;width:20px;height:20px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+.dumb .lab{position:absolute;top:-4px;font-weight:700;font-size:20px;transform:translateX(-50%);white-space:nowrap}
+.stack{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:6px 0 10px}
+.stack i{display:flex;align-items:center;padding-left:8px;font-size:13px;font-style:normal;font-weight:600;white-space:nowrap;overflow:hidden}
+/* months */
+.months{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
+.months li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
+.months b{font-size:26px;letter-spacing:-.01em}
+@media(min-width:900px){.months{grid-template-columns:1fr 1fr;column-gap:48px}}
+/* brief */
+.brief{display:grid;gap:28px 48px;margin-top:20px}
+@media(min-width:860px){.brief{grid-template-columns:1fr 1fr}}
+.brief article{border-top:2px solid var(--ink);padding-top:14px}
+blockquote{margin:6px 0 14px;font-weight:700;font-size:30px;line-height:1.1}
+blockquote cite{display:block;font-size:14px;font-weight:400;font-style:normal;color:var(--soft);margin-top:6px}
+/* reflect */
+.dark{background:var(--night);color:#f1f0f3}
+.dark .lede,.dark .soft{color:#c9c4d3}
+.reflect{display:grid;gap:36px}
+@media(min-width:860px){.reflect{grid-template-columns:1fr 1fr;gap:64px}}
+.qs{list-style:none;padding:0;margin:18px 0 0;counter-reset:q}
+.qs li{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.25;padding:12px 0;border-top:1px solid #34313a}
+.send{background:#1d1a24;border-radius:14px;padding:20px}
+.send label{display:block;font-weight:600;margin-bottom:8px}
+.send textarea{width:100%;min-height:110px;font:16px/1.5 inherit;font-family:inherit;border-radius:10px;border:1px solid #4a4652;background:#111112;color:#fff;padding:10px}
+.pill{display:inline-block;border:1px solid var(--lilac);border-radius:99px;padding:8px 16px;background:var(--lilac);color:#111112;font-weight:600;margin-top:12px}
+.pill.ghost{background:none;color:inherit}
+/* holiday */
+.holiday{position:relative;overflow:hidden}
+.aurora{position:absolute;inset:0;opacity:0;transition:opacity 2s;background:linear-gradient(115deg,#a28cc622,#4fc1c633,#a28cc633,#f2c14e22);pointer-events:none}
+.holiday.lit .aurora{opacity:1}
+.lights{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin-top:16px;position:relative}
+.light{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.bulb{width:22px;height:22px;border-radius:50%;flex:none;background:var(--rule);transition:background .4s,box-shadow .4s}
+.light[aria-pressed=true] .bulb{background:#f2c14e;box-shadow:0 0 14px #f2c14e}
+.two{display:grid;gap:36px;position:relative}
+@media(min-width:860px){.two{grid-template-columns:1fr 1fr;gap:64px}}
+/* next */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:9px 8px;border-top:1px solid var(--rule);vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:600;padding-left:0}
+.asks{padding-left:1.1em}
+.asks li{margin:6px 0}
+/* footer */
+.thanks .big{font-size:clamp(64px,13vw,180px);letter-spacing:-.04em}
+#ty{border-bottom:3px solid var(--lilac);cursor:help}
+footer{position:relative;overflow:hidden;font-size:14px;color:#c9c4d3}
+.dino{position:absolute;bottom:6px;left:-80px;width:64px;height:40px;background:none;border:0;padding:0;animation:walk 38s linear infinite}
+@keyframes walk{0%{left:-80px}60%{left:calc(100% + 80px)}100%{left:calc(100% + 80px)}}
+.lock{background:none;border:1px solid #4a4652;border-radius:99px;color:#c9c4d3;padding:4px 12px}
+dialog{border:0;border-radius:16px;padding:24px;max-width:min(560px,92vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#111112cc}
+.covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.covers a:hover{outline:2px solid var(--lilac);outline-offset:2px}
+.covers a{text-decoration:none;aspect-ratio:3/4;background:var(--night);color:#fff;border-radius:8px;padding:8px;font-size:12px;display:flex;flex-direction:column;justify-content:space-between}
+.covers b{font-size:22px;}
+.candles{display:flex;gap:10px;justify-content:center;margin:16px 0;height:90px;align-items:end}
+.candles i{width:14px;height:56px;background:var(--lilac);border-radius:3px;position:relative}
+.candles i::before{content:"";position:absolute;left:3px;top:-22px;width:8px;height:16px;border-radius:50% 50% 40% 40%;background:#f2c14e;box-shadow:0 0 12px #f2c14e;opacity:0;transition:opacity .3s}
+.candles i.on::before{opacity:1}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111112;color:#fff;border:1px solid var(--lilac);border-radius:12px;padding:10px 16px;font-size:15px;z-index:9;max-width:90vw}
+body.disco{animation:disco 1.2s linear infinite}
+@keyframes disco{0%{filter:hue-rotate(0)}100%{filter:hue-rotate(360deg)}}
+.soft{color:var(--soft)}
+.map{position:relative;margin-top:36px;height:clamp(170px,24vw,280px);border-top:1px solid #34313a;border-bottom:1px solid #34313a;touch-action:pan-y;cursor:ew-resize}
+.map:focus-visible{outline:2px solid var(--lilac);outline-offset:4px}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.maptip{position:absolute;pointer-events:none;background:#111112;color:#fff;border:1px solid var(--lilac);border-radius:8px;padding:3px 8px;font-size:13px;white-space:nowrap;transform:translate(-50%,-140%)}
+.mapbar{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-top:12px;color:#e9e5ef;font-size:15px}
+.mapbtns{display:flex;gap:8px;flex-wrap:wrap}
+.maphint{color:#8f8a99;font-size:13px;margin:8px 0 0}
+.cal i.now{outline:2px solid var(--lilac);outline-offset:0}
+.cal i[data-v="0"]{cursor:pointer}
+#hear{margin-top:12px}
+.how{margin-top:6px;font-size:15px}
+.how summary{cursor:pointer;color:var(--lilac-ink);font-weight:600}
+.how ul{padding-left:1.1em;margin:10px 0 0}
+.how li{margin:6px 0;max-width:68ch}
+.crack-wrap{position:relative;margin-top:56px}
+.cracker{position:relative;height:110px;max-width:520px;margin:12px 0 4px;touch-action:none;user-select:none;cursor:grab}
+.half{position:absolute;top:25px;height:60px;width:50%;background:repeating-linear-gradient(120deg,var(--lilac) 0 12px,#8a72b8 12px 24px)}
+.half::after{content:"";position:absolute;top:8%;bottom:8%;width:6px;background:#f2c14e}
+.half.l{left:0;clip-path:polygon(0 0,12% 32%,20% 32%,24% 8%,100% 8%,100% 92%,24% 92%,20% 68%,12% 68%,0 100%)}
+.half.r{right:0;clip-path:polygon(100% 0,88% 32%,80% 32%,76% 8%,0 8%,0 92%,76% 92%,80% 68%,88% 68%,100% 100%)}
+.half.l::after{left:32%}.half.r::after{right:32%}
+.cracker.popped::after{content:"POP";position:absolute;left:50%;top:0;font-weight:700;font-size:24px;color:var(--lilac-ink);animation:bang .7s ease-out forwards}
+@keyframes bang{from{opacity:1;transform:translate(-50%,14px) scale(.6)}to{opacity:0;transform:translate(-50%,-16px) scale(1.5)}}
+.prize{display:flex;gap:16px;align-items:flex-start;max-width:560px;margin:6px 0 4px}
+.prize p{margin:0 0 6px}
+#reflect{position:relative;overflow:hidden}
+.lantern{position:absolute;bottom:20px;max-width:60%;padding:10px 14px;border-radius:14px 14px 20px 20px;background:radial-gradient(circle at 50% 70%,#f8dc86,#e59b3a);color:#3a2408;font-weight:600;font-size:15px;box-shadow:0 0 34px #f2c14e88;pointer-events:none;animation:rise 9.5s ease-in forwards}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}8%{opacity:1}100%{transform:translate(var(--drift),-120vh);opacity:0}}
+@keyframes fade{0%,70%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.lantern{animation:fade 2.6s forwards}.cracker.popped::after{animation:fade .7s forwards;transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.face{transition:none}.dino{animation:none;left:auto;right:16px}body.disco{animation:none}html{scroll-behavior:auto}}
+/* hover: every interactive thing answers the pointer */
+.card,.light,.pill,.lock,.dino svg,.toc a,.half{transition:transform .2s ease,box-shadow .2s,border-color .2s,background .2s,color .2s,filter .2s,padding .2s}
+.front::after{content:"How we counted ↻";position:absolute;top:12px;right:14px;font-size:12px;font-weight:600;color:var(--lilac-ink);opacity:0;transition:opacity .2s}
+:where(button,a,summary,[tabindex]):focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+@media(hover:hover){
+.card:hover{transform:translateY(-4px)}
+.card:hover .front{box-shadow:inset 0 0 0 2px var(--lilac),0 10px 24px #11111226}
+.card:hover .front::after{opacity:1}
+.card:hover .back{box-shadow:inset 0 0 0 2px var(--lilac)}
+.light:hover{border-color:var(--lilac);transform:translateY(-2px);box-shadow:0 6px 16px #11111214}
+.light:hover .bulb{box-shadow:0 0 8px #f2c14e88}
+.pill:hover{transform:translateY(-2px);box-shadow:0 6px 16px #a28cc655}
+.pill.ghost:hover{background:var(--lilac);color:#111112}
+.lock:hover{border-color:var(--lilac);color:#fff}
+.dino:hover svg{transform:scale(1.2) rotate(-8deg)}
+#ty:hover{color:var(--lilac-ink)}
+.how summary:hover{text-decoration:underline;text-underline-offset:3px}
+.toc a:hover{padding-left:6px}
+main a:hover{text-decoration-thickness:2px}
+.cal i[data-v="0"]:hover{outline:2px solid var(--lilac)!important}
+.map:hover{border-color:#4a4652}
+.cracker:hover .half{filter:brightness(1.12)}
+}
+@media(prefers-reduced-motion:reduce){.card,.light,.pill,.dino svg,.toc a{transition:none}.card:hover,.light:hover,.pill:hover{transform:none}.dino:hover svg{transform:none}}
+@media(max-width:600px){.card{height:196px}.face{padding:12px}.card .what{font-size:13.5px}.ten{text-align:left}.hbar{grid-template-columns:6em minmax(0,1fr) auto}.covers{grid-template-columns:repeat(2,minmax(0,1fr))}td{padding:7px 4px}}
+</style>
+</head>
+<body>
+
+
+<header class="mast band" id="mast" aria-label="Masthead">
+  <div class="wrap">
+    <div class="topline">
+      <b>The Dm Dispatch</b>
+      <span>Issue <button class="issue" id="issueBtn" aria-haspopup="dialog" title="Past issues">#9</button> · November / December 2026</span>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>The end-of-year letter</h1>
+        <p class="sub">Dm’s tenth anniversary year, looked back on in numbers, months and one question for you.</p>
+        <div class="heads">
+          <div><div class="big">71,000</div><span>visitors to darkmatterlabs.org</span></div>
+          <div><div class="big">193,244</div><span>Slack messages, January to November</span></div>
+          <div><div class="big">726 → 1,538</div><span>Substack subscribers this year</span></div>
+        </div>
+      </div>
+      <div class="ten" aria-label="10 years">10<small>years since five people started Dm in London</small></div>
+    </div>
+    <div class="map" id="map" tabindex="0" role="img" aria-label="A map of the 17 places where people at Dm live, with day and night as they are now. Left and right arrow keys move the sun."><canvas id="mapc"></canvas><div class="maptip" id="maptip" hidden></div></div>
+    <div class="mapbar"><span id="mapnow" aria-live="polite"></span><span class="mapbtns"><button class="chip" id="nowBtn" hidden>Back to now</button><button class="chip" id="nyBtn">Ring in 2027 around Dm</button></span></div>
+    <p class="maphint">Drag across the map to move the sun. Tap a place to see the time there.</p>
+  </div>
+</header>
+
+<main>
+<section class="band" id="letter"><div class="wrap letter">
+  <div>
+    <h2>Dear Dm,</h2>
+    <p>Ten years ago Dark Matter Labs was five people inside 00 in London, running an experiment. This year the website lists 67 of us, and 56 alumni who helped get us here. We are spread across five entities, a Berlin home at medulla that opened on 1 May, and a first spin-in, RZ Studio, which has been set up as its own entity under the DML Group.</p>
+    <p>This year we reorganised how we govern ourselves while doing the work, and we postponed the all-team gathering. We also won an Honorary Mention at Prix Ars Electronica, were commissioned by Homes England through HDCE, signed the next NetZeroCities agreement on schedule, and saw the Mumbai Risk Clinic method taken up in Nairobi.</p>
+    <p>There is the usual news from November, but most of this issue looks back at the whole year. Near the end there is a space to stop and reflect, and to send one thing back: a word, a sentence, or a picture. This page also has ten secrets hidden in it, one for each year of Dm. Happy hunting.</p>
+  </div>
+  <nav class="toc" aria-label="In this issue">
+    <a href="#numbers">2026 in numbers</a><a href="#stories">The year in six short stories</a><a href="#months">The year, month by month</a><a href="#november">November in brief</a><a href="#people">People</a><a href="#reflect">Your turn</a><a href="#holiday">Before the break</a><a href="#next">What’s next</a>
+  </nav>
+</div></section>
+
+<section class="band" id="numbers" style="background:var(--field)"><div class="wrap">
+  <h2>2026 in numbers</h2>
+  <p class="flip-hint">Dm Wrapped. Every card turns over: tap one to see where its number comes from.</p>
+  <div id="groups"></div>
+</div></section>
+
+<section class="band" id="stories"><div class="wrap">
+  <h2>The year in six short stories</h2>
+  <div class="stories">
+    <article class="story"><div><h3>How people found us</h3>
+      <p>darkmatterlabs.org had 71,000 visitors this year, who opened 169,000 pages. After the homepage, the most-visited pages were the feed (24,000 views), jobs (20,000), and the team page (20,000). People came to see who we are as often as they came looking for work.</p>
+      <p>Google sent 31,000 visitors, and 29,000 typed our address or followed a saved link. Further down, chatgpt.com sent us 966 visitors and LinkedIn sent 993: a chatbot now points almost as many people our way as our biggest social network does.</p>
+      <p>A quarter of visitors were in the UK (27%), followed by the United States (14%), Germany (8%), and Spain (5%). The average page held people for 23 seconds, enough to read this paragraph, with a little time to spare.</p>
+      <p>The main site is one of at least 18 Dm websites. In the last 30 days the smaller ones had about 11,000 pageviews between them, close to the main site’s 14,000.</p></div>
+      <div class="chart"><h4>Where visitors came from</h4><div id="refs"></div><p class="note">Simple Analytics, 3 December 2025 to 2 December 2026.</p></div></article>
+
+    <article class="story"><div><h3>Who read us</h3>
+      <p>Our Substack, Provocations, began in January 2025 with one subscriber. It started this year with 726 and has 1,538 today, more than twice as many. The best month was May, with 152 new subscribers. Three readers even pay for it, though everything we post is free.</p>
+      <p>We published 11 long reads this year, each on both Medium and Substack. On Substack they had 11,800 views; on Medium, 6,700 views and 2,700 full reads. The Dm publication on Medium has 3,588 followers, up from two in December 2017.</p>
+      <p>The piece that travelled furthest was ‘Visioning without execution is just expensive dreaming’, from June: 390 full reads on Medium, 1,120 views on Substack, and the most-saved Instagram post of the year.</p></div>
+      <div class="chart"><h4>Substack subscribers, 1 January to 2 December</h4>
+        <div class="dumb"><div class="line" style="left:47.2%;width:52.8%"></div><div class="dot" style="left:47.2%"></div><div class="dot" style="left:100%;background:var(--lilac)"></div><span class="lab" style="left:47.2%">726</span><span class="lab" style="left:calc(100% - 28px)">1,538</span></div>
+        <p class="note">Scale starts at zero. More than twice as many readers in eleven months.</p></div></article>
+
+    <article class="story"><div><h3>Who followed us</h3>
+      <p>On LinkedIn, 5,160 people followed us between January and November, and our posts were seen 194,000 times. January was almost silent, with 1,316 views all month. March had 41,000.</p>
+      <p>Our best day for new followers was 16 June, when 95 people followed us: the day we advertised the Policy Innovation Expert role, our most-seen post of the year (19,394 views). The post that started the most conversation was October’s write-up on building the infrastructure of a learning organisation, with 32 comments.</p>
+      <p>Instagram has 7,798 followers. One post outshone the rest: Neighbourhood Public Square, on 6 November, with 28,000 views and 1,100 likes. The next most-liked post of the year had 371.</p></div>
+      <div class="chart"><h4>LinkedIn views of our posts, by month</h4><div class="cols" id="li"></div><p class="note">LinkedIn page analytics, impressions, January to November.</p></div></article>
+
+    <article class="story"><div><h3>How we talked to each other</h3>
+      <p>Between January and November we sent 193,244 Slack messages. Of those, 87% were direct messages, and only 7% went to public channels where everyone can read them. Most of Dm happens in private conversations, which may explain the feeling of having missed something.</p>
+      <p>Our Slack holds more guests than members: 274 guests and 78 full members. Tuesday is our busiest day. Friday is about 30% quieter, and Sunday, oddly, is busier than Saturday. The busiest day of the year was Monday 16 March, with 1,381 messages. Does anyone remember why?</p>
+      <p>Since June about 36 of us have been on a Google Meet call on a typical weekday. On 31 of the 50 weekend days, at least one of us was on a call. Please rest.</p></div>
+      <div class="chart"><h4>Where our Slack messages went</h4>
+        <div class="stack"><i style="width:87%;background:var(--ink);color:var(--bg)">DMs 87%</i><i style="width:7%;background:var(--lilac)"></i><i style="width:6%;background:var(--rule)"></i></div>
+        <p class="note" style="margin-top:0">Lilac: public channels, 7%. Grey: the rest.</p>
+        <h4 style="margin-top:18px">People on Google Meet each day, 3 June to 26 November</h4><div class="cal" id="cal"></div>
+        <button class="pill ghost" id="hear" type="button">▶ Hear 177 days of calls</button>
+        <p class="note">Each square is one day, and the stronger the square, the more people were on calls. Press play to hear it: each day is a note, and the weekends are mostly silence.</p></div></article>
+
+    <article class="story"><div><h3>How we used AI</h3>
+      <p>Over the last 90 days, 45 of us used Claude in an average week and 34 on a typical day. We had 1,700 conversations with it and opened about 3,900 pull requests with Claude Code, nearly nine times as many as in the 90 days before. The skills we called on most were for writing documents. In the same 90 days Claude made five designs.</p>
+      <p>Claude’s dashboard estimates it saved us 10,000 hours, about 220 hours each. It assumes every pull request saves two and a half hours, so we are keeping it as a curiosity and leaving it out of the numbers.</p>
+      <p>As our AI usage grows, both enthusiasm and anxiety about it are growing too. AI has come up consistently in recent Health Keepers meetings, raised through the signals you send in. So we are starting a series of conversations about how we use AI at Dm.</p></div>
+      <div class="chart"><h4>Pull requests opened with Claude Code</h4>
+        <div class="hbar"><span>Previous 90 days</span><i style="width:11.4%"></i><b>~440</b></div>
+        <div class="hbar hi"><span>Last 90 days</span><i style="width:100%"></i><b>3,900</b></div>
+        <p class="note">Claude analytics dashboard. The earlier figure is worked back from the +781% change.</p></div></article>
+
+    <article class="story"><div><h3>Our footprint: a first rough count</h3>
+      <p>This is the first time we have tried to add up our footprint. Every number here is rough, and some are estimates.</p>
+      <p>Google Workspace reports its own share: 277 kg of CO₂e from November 2025 to October 2026, about half of it from Drive, Docs, Sheets, and Slides. October was 29% lower than September. Our website added about 13.5 kg, roughly what an average car puts out over 80 km.</p>
+      <p>Our AI use is harder to see. Thousands of Claude Code pull requests and Claude conversations, plus meeting notes and other AI tools, come to something like 600 kWh of electricity, or about 200 kg. The true figure could be a quarter of that, or five times as much.</p>
+      <p>Travel is the big one. Perk, our travel booking tool, logged 163 trips by 39 of us this year, for 25.5 tonnes of CO₂e: 23.8 tonnes from flights, 0.9 from hotels, and 0.8 from trains. That is about half of last year’s total, when we last gathered as a whole team. It is also a floor. Some of our travel is booked outside Perk, including many train journeys, and Perk’s figures appear to leave out the extra warming from flying at altitude, which would take flights to nearer 45 tonnes <span class="est">est.</span>. Either way, travel is at least 98% of everything counted here. A single return flight from London to Seoul, two to three tonnes, outweighs seven years of our Google Workspace use.</p>
+      <details class="how"><summary>How we got these numbers</summary><ul>
+        <li><b>Google Workspace:</b> Google’s own carbon footprint report, location-based, November 2025 to October 2026.</li>
+        <li><b>Website:</b> the Sustainable Web Design model, about 0.08 g per homepage view across 169,000 pageviews.</li>
+        <li><b>AI:</b> about 5,000 Claude Code pull requests at roughly 0.1 kWh each, about 7,000 Claude conversations at roughly 3 Wh each, and about 50 kWh for meeting notes, ChatGPT, Gemini, and Notion AI. That is around 570 kWh, at about 0.35 kg of CO₂e per kWh. Published energy figures per query vary tenfold, so the range runs from 50 kg to one tonne.</li>
+        <li><b>Travel:</b> Perk’s travel reporting for 2026, as of 3 December: 163 trips by 39 travellers, 25.48 t of CO₂e (flights 23.78 t, hotels 0.92 t, trains 0.78 t), down 48% on 2025. Perk’s own sustainability pages suggest its figures cover CO₂ only; counting the other warming effects of flying roughly doubles flight emissions. Travel booked outside Perk is not included.</li>
+        <li><b>Not counted:</b> making our laptops and phones, our offices and homes, food at events, and the training of AI models.</li>
+      </ul></details></div>
+      <div class="chart"><h4>Our footprint, drawn to scale</h4>
+        <svg viewBox="0 0 470 300" width="100%" role="img" aria-label="Squares drawn to scale: travel booked through Perk 25.5 tonnes, including trains 0.8 and hotels 0.9 tonnes; Google Workspace 277 kg; AI about 200 kg; website 13.5 kg">
+          <rect x="0" y="10" width="280" height="280" rx="3" style="fill:var(--ink)"/>
+          <text x="16" y="44" style="fill:var(--bg);font-size:24px;font-weight:600">Travel</text>
+          <text x="16" y="66" style="fill:var(--bg);font-size:15px">25.5 tonnes, booked through Perk</text>
+          <rect x="159.8" y="231.0" width="49.0" height="49.0" style="fill:none;stroke:var(--lilac);stroke-width:2"/>
+          <rect x="216.8" y="226.8" width="53.2" height="53.2" style="fill:none;stroke:var(--lilac);stroke-width:2"/>
+          <text x="184.3" y="223.0" text-anchor="middle" style="fill:var(--bg);font-size:13px">trains</text>
+          <text x="243.4" y="218.8" text-anchor="middle" style="fill:var(--bg);font-size:13px">hotels</text>
+          <rect x="296" y="150" width="29.2" height="29.2" style="fill:var(--lilac)"/><text x="336" y="160" style="fill:var(--ink);font-size:14px;font-weight:600">Google Workspace<tspan x="336" dy="16" style="font-weight:400">277 kg</tspan></text>
+          <rect x="296" y="205" width="24.8" height="24.8" style="fill:var(--lilac)"/><text x="336" y="214" style="fill:var(--ink);font-size:14px;font-weight:600">AI<tspan x="336" dy="16" style="font-weight:400">~200 kg (est.)</tspan></text>
+          <rect x="296" y="268" width="6.4" height="6.4" style="fill:var(--lilac)"/><text x="336" y="274" style="fill:var(--ink);font-size:14px;font-weight:600">Website<tspan x="336" dy="16" style="font-weight:400">13.5 kg</tspan></text>
+        </svg>
+        <p class="note">Areas are to scale. Workspace, AI, and the website together come to about 2% of the travel booked through Perk, which is itself a floor.</p></div></article>
+  </div>
+</div></section>
+
+<section class="band" id="months" style="background:var(--field)"><div class="wrap">
+  <h2>The year, month by month</h2>
+  <ol class="months" id="monthList"></ol>
+</div></section>
+
+<section class="band" id="november"><div class="wrap">
+  <h2>November in brief</h2>
+  <div class="brief">
+    <article><h3>Out in the world</h3><p>Calvin published a <a href="https://darkmatterlabs.substack.com/p/rent-reproduces-the-economy-we-have" target="_blank" rel="noopener">blog</a> with House of Annetta introducing the concept of Mutual Lease. Eunsoo and Annette published Dm’s first public piece on change orchestration, <a href="https://darkmatterlabs.substack.com/p/change-orchestration-building-a-muscle" target="_blank" rel="noopener">Building a muscle for how we evolve</a>, on 11 November. The NetZeroCities interview report on climate resilience went up on the NZC portal, and Amelia’s NZC blog was accepted ‘with almost no edits’. A Sheffield piece with OPUS, <a href="https://darkmatterlabs.substack.com/p/contracting-for-what-we-cannot-yet" target="_blank" rel="noopener"><em>Contracting for what we cannot yet see</em></a>, went out on 12 November.</p></article>
+    <article><h3>NetZeroCities, signed on time</h3><p>On 1 December Joost announced that the SGA4 grant agreement was signed, ‘to everyone’s surprise, on schedule per 01 Feb!’.</p></article>
+    <article><h3>The last 10x100 of the year</h3><p>Joshua and Robyn hosted the 10x100 on 18 November, with breakouts on Securing Urban Futures, xCO, the d.INO wiki, and Berlin multi-solving. From January, each wiki gets one or two human stewards. Next year’s dates are 4 February, 6 May, 2 September, and 25 November.</p><blockquote>‘what a symphony’<cite>Joshua, after the session</cite></blockquote></article>
+    <article><h3>Change orchestration: more time, fewer experiments</h3><p>Experiments that want to can now run to the end of January. A baseline survey follows in mid-January, the review in February, and the next cycle starts in early March with fewer experiments: 17 at once was too many to review well.</p></article>
+    <article><h3>Talking about AI</h3><p>Amelia’s write-up on LLMs and our ability to think for ourselves drew 29 replies in #org-hq. Anahat’s design survey found that only one in 21 people is satisfied with AI design output, and she is launching the Dm Desk and an Imagination Wiki in response. The latest <a href="https://app.notion.com/p/darkmatterlabs/Dm-Signals-Synthesis-Cycle-4-3-16-November-2026-41a190f347a280b6bc7ff1844d5ff73d" target="_blank" rel="noopener">Dm Signals synthesis</a> (3 to 16 November) found AI is now the liveliest topic in our shared spaces, with some people growing more cautious and others going all in.</p></article>
+    <article><h3>The Collaborative: the OAK round is allocated</h3><p>At the Collaborative’s retreat, the partners agreed to split the funding equally, and each chose where its own share goes, with a little room still to adjust. Dm’s share goes to Situation Rooms, Accelerating Place-based Transitions, Collaborative Domain Scoping, Life-aligned AI, and a Danish demonstration case for green-building investment. The work runs from about March 2027 to March 2028.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="people" style="background:var(--field)"><div class="wrap two">
+  <div><h2>People</h2>
+    <p style="margin-top:18px"><b>Joining:</b> Anna (NZC), Hester (Tayside), Hannah (nature-based solutions finance), and Darko and Sarah (xCO).</p>
+    <p><b>Moving:</b> Calvin to Many-to-Many, Meggan to HDCE, Simon to Berlin multi-solving, Hannah to Strategic Researcher, and Michelle and Sophia to co-lead +Hm Consciousness.</p>
+    <p><b>Leaving:</b> Theo, Arianna, and Mike. Thank you, all three, for everything you have brought, contributed, and been in these years together.</p>
+    <p><b>Anniversaries:</b> Thao has been with Dm for two years.</p></div>
+  <div><h3>Dm rendez-vous</h3>
+    <div class="scroll"><table><tr><td>Berlin, 4 December</td><td>‘Wrap &amp; Unwind’ at medulla</td></tr><tr><td>London, 10 December</td><td>End-of-year celebration around Hackney, from 3pm</td></tr></table></div></div>
+</div></section>
+
+<section class="band dark" id="reflect"><div class="wrap reflect">
+  <div><h2>Your turn: a moment to reflect</h2>
+    <p class="lede">Before the holidays, take five minutes. No one is grading this. Pick one question, or none, and sit with it.</p>
+    <ol class="qs"><li>What is one thing you made this year that you are proud of, however small?</li><li>Who at Dm made your year better, and have you told them?</li><li>What did you let go of in 2026?</li><li>What do you want to carry into Dm’s next ten years?</li><li>If 2026 were a weather, what was it?</li></ol></div>
+  <div class="send"><h3>Send one thing back</h3>
+    <p class="soft">One word, one sentence, or one picture that holds your 2026. Post it as a reply in the ‘Dm’s 2026, in our own words’ thread in <a href="https://slack.com/app_redirect?channel=CC80ATV42" target="_blank" rel="noopener">#org-hq</a>. Everything posted there opens Issue #10.</p>
+    <form id="sendForm"><label for="oneThing">Your word or sentence</label><textarea id="oneThing" placeholder="Fog, then sun."></textarea>
+    <button class="pill" type="submit">Float it up and copy</button></form>
+    <p class="soft" id="sendNote" style="margin-top:12px;font-size:14px">Nothing is sent from this page. Your words float up and are copied, ready to paste into the thread.</p></div>
+</div></section>
+
+<section class="band holiday" id="holiday"><div class="aurora"></div><div class="wrap two">
+  <div><h2>Before the break</h2>
+    <h3 style="margin-top:22px">A letter to 2036</h3>
+    <p>Dm turns 20 in 2036. If you like, write a few lines to whoever is here then. The letters will be sealed and opened at the 20th anniversary.</p></div>
+  <div><h3>Winter around Dm</h3><p class="soft">Light one for each festival you mark.</p><div class="lights" id="lights"></div></div>
+</div>
+<div class="wrap crack-wrap"><h3>Pull a cracker</h3>
+  <p class="soft">Grab it and pull, or press the button if you are pulling alone.</p>
+  <div class="cracker" id="cracker" aria-hidden="true"><div class="half l" id="cl"></div><div class="half r" id="cr"></div></div>
+  <div class="prize" id="prize" aria-live="polite" hidden></div>
+  <button class="pill" id="pullBtn" type="button">Pull</button>
+</div></section>
+
+<section class="band" id="next" style="background:var(--field)"><div class="wrap two">
+  <div><h2>What’s next</h2><div class="scroll" style="margin-top:18px"><table id="nextTable"></table></div></div>
+  <div><h3>A few asks before the break</h3><ul class="asks"><li>Log your time in Streamtime, all the way to 31 December.</li><li>Upload your receipts to Dext — we had £14,000 worth of unprocessed expenses!</li><li>Turn on two-factor sign-in for Google before it is enforced.</li><li>Send one word, sentence, or picture back.</li><li><a href="https://form.typeform.com/to/qUjAAXiJ" target="_blank" rel="noopener">Send in a signal</a> that you are sensing, for the Health Keepers to review every 2 weeks.</li><li>Tag anything for January’s issue with #addtonewsletter.</li></ul>
+  <h3 style="margin-top:24px">In Issue #10</h3><ul class="asks"><li>Dm’s 2026, in our own words</li><li>First steps on the OAK-funded work</li><li>October and November results</li><li>What the change orchestration review finds</li></ul></div>
+</div></section>
+
+<section class="band thanks"><div class="wrap">
+  <div class="big">Thank you</div>
+  <p style="margin-top:16px">To everyone who logged their time, reviewed a draft, hosted a session, made the tea, answered a Signals form, wrote a wiki page, or just showed up: <span id="ty" tabindex="0">thank you</span>. Rest well. See you in 2027.</p>
+  <p>With love,<br>Gurden, Eunsoo, and Annette (and Dino, aka the Dm wiki, aka Claude)</p>
+</div></section>
+</main>
+
+<footer class="band dark"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-bottom:40px">
+  <span>There are ten secrets in this issue, one for each year of Dm. <span id="found">0 of 10 found.</span></span>
+  <button class="lock" id="lockBtn" aria-haspopup="dialog">🔒 Time capsule</button>
+</div>
+<button class="dino" id="dino" aria-label="A d.INO dinosaur"><svg viewBox="0 0 64 40" width="64" height="40"><path d="M6 30 Q4 22 12 20 L30 20 Q34 8 44 8 Q54 8 54 16 L48 18 L46 24 Q44 32 36 32 L34 38 L30 38 L30 32 L20 32 L18 38 L14 38 L14 31 Z" fill="#a28cc6"/><circle cx="47" cy="13" r="1.8" fill="#111112"/></svg></button>
+</footer>
+
+<dialog id="dlg"><div id="dlgBody"></div><button class="pill ghost" id="dlgClose" style="margin-top:18px">Close</button></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const found=new Set();
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),4200)};
+const secret=(id,msg)=>{if(msg)toast(msg);if(found.has(id))return;found.add(id);$('#found').textContent=found.size+' of 10 found.'};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dlg=$('#dlg');const openDlg=html=>{$('#dlgBody').innerHTML=html;dlg.showModal()};
+$('#dlgClose').onclick=()=>dlg.close();
+
+/* numbers */
+const groups=[
+ ['Our work in the world',[
+  ['10','years since five people started Dm in London (2016)','Dm’s founding year, 2016.'],
+  ['1','Prix Ars Electronica Honorary Mention, for the Planetary Compendium','Announced in April.'],
+  ['48','seats at the Planetary Compendium listening evening, sold out','Event post in Slack.'],
+  ['60','people at the Many-to-Many gathering in Sheffield','June gathering, Slack post.'],
+  ['40','people at the Camden Future Food Dinner','Event post in Slack.'],
+  ['4','new initiatives on darkmatterlabs.org','Life-Ennobling Design, X0: Extraction Zero, Planetary Civics Inquiry, and RZ Studio. Website content, by date added.'],
+  ['8','new partners on the website, now 186 in total','Website content, by date added.'],
+  ['~25','cities and places we worked with directly, plus the 100+ in NetZeroCities','Estimate from Slack posts about city work: Girona, Lund, Gothenburg, Madrid, Dundee, Sheffield, Incheon, and others.',1],
+  ['11','long reads, each on both Medium and Substack','Medium and Substack post lists for 2026.'],
+  ['71,000','visitors to darkmatterlabs.org, who opened 169,000 pages','Simple Analytics, 3 December 2025 to 2 December 2026.'],
+  ['5,160','new LinkedIn followers; Instagram is at 7,798','LinkedIn page analytics, January to November; Instagram dashboard.'],
+  ['726 → 1,538','Substack subscribers, 1 January to 2 December','Substack daily subscriber export.']]],
+ ['How we worked together',[
+  ['17','change experiments at once in the first cycle','Change orchestration, first cycle.'],
+  ['39 → 17','Steward nominations, and the Stewards of the first constellation','Governance Gap Committee posts.'],
+  ['90%','of people logged September’s time in Streamtime','Eunsoo’s posts in #org-hq. Reached after the deadline.','','stream'],
+  ['4','10x100s, from February to November','10x100 decks.'],
+  ['8','Dispatch issues before this one: 21,690 words in all','Issues #1 to #8.'],
+  ['0 → 42','links to Slack threads: none in Issue #1, 42 in Issue #8','Counted in the Dispatch archive.'],
+  ['17','#addtonewsletter tags this year, none since September','A hint.'],
+  ['691','❤️ reactions in #org-hq and #org-announcements','All reactions on 201 posts, 15 January to 3 November.'],
+  ['112','reactions on Eunsoo’s appointment as Change Orchestrator','The most-reacted post of the year.'],
+  ['51','🥦 reactions, our way of saying great job.','Jack started the 🥦 long ago. It means kudos.','','broccoli'],
+  ['193,244','Slack messages, January to November, 87% of them DMs','Slack workspace analytics; messages sent by people, without apps.'],
+  ['36','of us on Google Meet on a typical weekday','Workspace report of daily users, since 3 June.'],
+  ['16 · ~20','countries we live in, and roughly how many languages we speak','Countries from the team page; languages are a guess.',1]]],
+ ['Our tools and machines',[
+  ['10 → 28','wikis in the d.INO federation, September to October','The d.INO pages in Notion.'],
+  ['13,150','commits to Dm wikis and learning systems','Includes automated commits.'],
+  ['26%','of those commits were made by Claude','About 18 of us made the rest.'],
+  ['125','new repositories on Dm’s GitHub, 29 of them in August','Repositories visible to one account.'],
+  ['65','small websites on GitHub Pages, 56 started this year','Repositories visible to one account.'],
+  ['39','changes merged into darkmatterlabs.org','The site’s own repository.'],
+  ['49','Claude-themed custom emoji in our Slack','Including :claude-token-burn:.'],
+  ['1 in 21','people satisfied with AI design output','Anahat’s design survey, 9 November.'],
+  ['3,900','pull requests opened with Claude Code in 90 days','Claude analytics dashboard.'],
+  ['~3,000','Notion pages created this year','Estimate: about one page per person per week.',1],
+  ['277 kg','of CO₂e from our use of Google Workspace, November to October','Google Workspace carbon footprint report, location-based.'],
+  ['25.5 t','of CO₂e from 163 trips booked through Perk, half of last year’s','Perk travel reporting, 2026 to 3 December. Travel booked elsewhere is not included.']]]];
+$('#groups').innerHTML=groups.map(([h,cs])=>`<div class="group"><h3>${esc(h)}</h3><div class="cards">${cs.map(([n,w,src,est,key])=>`<button class="card" aria-pressed="false" ${key?`data-k="${key}"`:''}><span class="face front"><span class="big${n.length+(est?3:0)>6?' long':''}">${esc(n)}${est?'<span class="est">est.</span>':''}</span><span class="what">${esc(w)}</span></span><span class="face back"><span>${esc(src)}</span><span style="color:#a28cc6">How we counted</span></span></button>`).join('')}</div></div>`).join('');
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{
+  c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');
+  if(c.dataset.k==='broccoli'){c.querySelector('.front .what').textContent='🎄 It was always a tree.';secret('broccoli','The broccoli was always a tree.')}
+}));
+/* Justin Time: linger near Streamtime for ten seconds */
+{const st=document.querySelector('[data-k=stream]');let t;const go=()=>{t=setTimeout(()=>secret('justin','⏰ Justin Time asks: have you logged December?'),10000)};const stop=()=>clearTimeout(t);
+ st.addEventListener('pointerenter',go);st.addEventListener('pointerleave',stop);st.addEventListener('focus',go);st.addEventListener('blur',stop)}
+
+/* charts */
+const refs=[['Google',31000],['Direct',29000],['Bing',1700],['Ecosia',1200],['DuckDuckGo',1000],['LinkedIn',993],['chatgpt.com',966]];
+$('#refs').innerHTML=refs.map(([n,v])=>`<div class="hbar ${n==='chatgpt.com'?'hi':''}"><span>${n}</span><i style="width:${Math.max(1.2,v/310)}%"></i><b>${v.toLocaleString('en-GB')}</b></div>`).join('');
+const li=[['J',1316],['F',3254],['M',41022],['A',24870],['M',19425],['J',22697],['J',10302],['A',16667],['S',21985],['O',23753],['N',8847]];
+$('#li').innerHTML=li.map(([m,v],i)=>`<div class="${i===2?'hi':''}" title="${v.toLocaleString('en-GB')} views">${i===2?'<b>41k</b>':''}<i style="height:${v/41022*100*.82}%"></i><span>${m}</span></div>`).join('');
+const meet=[42,46,38,0,4,50,46,41,42,24,0,5,38,41,43,36,33,0,7,42,32,38,39,22,0,5,46,29,44,37,31,2,4,35,45,37,44,25,0,6,42,37,30,32,20,0,3,36,30,30,31,15,1,0,40,31,32,36,27,1,2,28,25,24,8,13,0,3,41,35,34,44,22,0,4,52,39,47,39,23,1,6,21,20,23,20,23,1,5,32,39,42,41,30,2,5,46,50,42,37,28,0,3,43,44,39,37,28,0,5,50,42,45,39,33,0,5,43,40,43,38,23,0,1,42,38,28,27,24,0,1,29,39,38,44,30,0,8,41,45,35,40,40,0,0,49,37,44,31,32,1,5,34,41,47,45,27,0,6,42,32,40,47,22,0,3,53,45,36,47,33,1,2,54,39,43,46];
+{const days=['Mon','','Wed','','Fri','','Sun'];const start=new Date(Date.UTC(2026,5,3));const off=(start.getUTCDay()+6)%7;let h='';
+ for(let r=0;r<7;r++){h+=`<span>${days[r]}</span>`;for(let w=0;w<26;w++){const i=w*7+r-off;const v=meet[i];
+  if(v===undefined){h+='<i></i>';continue}const dt=new Date(start.getTime()+i*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  h+=`<i data-i="${i}" data-v="${v}" title="${dt}: ${v} people" style="background:${v===0?'var(--bg)':`color-mix(in srgb,var(--ink) ${Math.round(12+v/54*88)}%,var(--bg))`};${v===0?'outline:1px solid var(--rule);outline-offset:-1px':''}"></i>`}}
+ $('#cal').innerHTML=h}
+
+/* months */
+const months=[['January','Iyana joins as People Host. The Governance Gap Committee shares its December survey results.'],['February','The Hunch Strategy and 17 experiments launch at the first 10x100. Malik joins, and the Growth Pot opens.'],['March','The Dm Dispatch begins. Max joins. The RiskSense website goes live, and People Hosts meet in Budapest.'],['April','The Planetary Compendium wins an Honorary Mention at Prix Ars Electronica. Bloomberg CityLab comes to Madrid.'],['May','medulla, our Berlin home, opens on 1 May. The second 10x100 tells the story of Dm’s four seasons, from 2016 to now.'],['June','Eunsoo becomes Change Orchestrator. Louise and Helen join. The xCO website launches, and Many-to-Many gathers 60 people in Sheffield.'],['July','RiskSense becomes the Risk Intelligence Lab. Civic Ledger launches. Baby Otis arrives.'],['August','The first Steward constellation forms from 39 nominations. RZ Studio Ltd is incorporated.'],['September','Rob retires, the first person ever to retire from Dm. RZ Studio becomes our first spin-in. The Governance Gap Committee disbands and the work is carried on through the Change Orchestration process held by the Change Orchestrator and new experiment leads, and the website gets an alumni section.'],['October','Homes England commissions HDCE. Clean Language sessions begin, the Stewards kick off, and the wiki federation reaches 28.'],['November','The last 10x100 of the year. Change orchestration’s second cycle is extended to January. Collaborative proposals go in.'],['December','NetZeroCities’ next grant agreement is signed, on schedule. Berlin and London celebrate. You read this.']];
+$('#monthList').innerHTML=months.map(([m,t])=>`<li><b>${m}</b><span>${esc(t)}</span></li>`).join('');
+
+/* next */
+const next=[['Around 4 December','Two-factor sign-in becomes mandatory on Google'],['4 December','Berlin ‘Wrap & Unwind’ at medulla'],['8 and 16 December','Last change orchestration learning sessions'],['10 December','London end-of-year celebration, Hackney'],['Mid-January','Change orchestration baseline survey'],['19 and 28 January','OAK reporting clinics'],['End of January','Cycle-two experiments end'],['4 February','The first 10x100 of 2027'],['19 February','Final 2026 OAK reports due'],['Early March','The next change orchestration cycle begins']];
+$('#nextTable').innerHTML=next.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+
+/* winter lights */
+const fests=['Hanukkah, 4 to 12 December','Santa Lucia in Sweden, 13 December','The winter solstice, 21 December','Dongji in Korea, 22 December','Christmas, 25 December','Kwanzaa, 26 December to 1 January','Hogmanay in Scotland, 31 December'];
+$('#lights').innerHTML=fests.map(f=>`<button class="light" aria-pressed="false"><span class="bulb"></span><span>${esc(f)}</span></button>`).join('');
+document.querySelectorAll('.light').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+ const all=[...document.querySelectorAll('.light')].every(x=>x.getAttribute('aria-pressed')==='true');$('#holiday').classList.toggle('lit',all);if(all)secret('lights','All the winter lights are lit.')});
+
+/* thank you in every language */
+{const ty=['thank you','danke','gracias','gràcies','dank je','고맙습니다','tack','tak','merci','köszönöm','dziękuję','grazie','obrigado','(in ASL: flat hand from chin, outward)'];let i=0,t;const el=$('#ty');
+ const run=()=>{clearInterval(t);t=setInterval(()=>{i=(i+1)%ty.length;el.textContent=ty[i];if(i===ty.length-1)secret('ty')},700)};const stop=()=>{clearInterval(t);i=0;el.textContent='thank you'};
+ el.addEventListener('pointerenter',run);el.addEventListener('pointerleave',stop);el.addEventListener('focus',run);el.addEventListener('blur',stop)}
+
+/* dino */
+$('#dino').onclick=()=>secret('dino','🦕 13,150 commits this year. I remember every one.');
+
+/* archive */
+$('#issueBtn').onclick=e=>{e.stopPropagation();secret('archive');openDlg(`<h3>The Dispatch so far</h3><p>Issues #1 to #8, from March to October.</p><div class="covers">${['March','April','May','June','July','August','September','October'].map((m,i)=>`<a href="/dm-newsletter/dispatch${i+1}"><b>#${i+1}</b><span>${m} 2026</span></a>`).join('')}</div>`)};
+
+/* time capsule */
+$('#lockBtn').onclick=()=>{let saved='';try{saved=localStorage.getItem('dm2036')||''}catch(e){}
+ openDlg(`<h3>A letter to 2036</h3><p>Write to whoever is at Dm when it turns 20. It stays in your browser only.</p><textarea id="cap" style="width:100%;min-height:140px;font:16px/1.5 inherit;font-family:inherit;padding:10px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)">${esc(saved)}</textarea><p id="capNote" class="soft" style="font-size:14px"></p>`);
+ $('#cap').addEventListener('input',e=>{try{localStorage.setItem('dm2036',e.target.value);$('#capNote').textContent='Kept in this browser.'}catch(err){$('#capNote').textContent='This browser will not keep it, so copy it somewhere safe.'}})};
+
+/* send form */
+$('#sendForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#oneThing').value.trim();if(!v){$('#sendNote').textContent='Write a word or a sentence first.';return}
+ const ln=document.createElement('span');ln.className='lantern';ln.textContent=v.length>60?v.slice(0,57)+'…':v;ln.style.left=(6+Math.random()*50)+'%';ln.style.setProperty('--drift',(Math.random()*80-40)+'px');$('#reflect').append(ln);setTimeout(()=>ln.remove(),reduced?2600:9600);
+ const link='<a href="https://slack.com/app_redirect?channel=CC80ATV42" target="_blank" rel="noopener">#org-hq</a>';
+ const done=()=>{$('#oneThing').value='';$('#sendNote').innerHTML='Copied. Paste it as a reply in the thread in '+link+'.'};
+ const keep=()=>{$('#sendNote').innerHTML='There it goes. Copy your words from the box and post them in the thread in '+link+'.'};
+ navigator.clipboard?navigator.clipboard.writeText(v).then(done,keep):keep()});
+
+/* keys: dm10 and the Konami code */
+{let buf='';const kon=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let k=0;
+ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('textarea,input'))return;
+  buf=(buf+(e.key.length===1?e.key.toLowerCase():'')).slice(-4);
+  if(buf==='dm10'){secret('candles');openDlg(`<h3>Ten years</h3><div class="candles">${'<i></i>'.repeat(10)}</div><p>2016: five people in London. 2026: all of you.</p>`);
+   document.querySelectorAll('.candles i').forEach((c,i)=>setTimeout(()=>c.classList.add('on'),reduced?0:250*i))}
+  k=(e.key===kon[k]||e.key.toLowerCase()===kon[k])?k+1:(e.key===kon[0]?1:0);
+  if(k===kon.length){k=0;document.body.classList.toggle('disco');secret('disco','Mini disco rave. Press the code again to stop.')}})}
+
+/* Dm right now: our 17 places, with day and night as they are, and New Year rolling round */
+{const R=Math.PI/180,map=$('#map'),cv=$('#mapc'),ctx=cv.getContext('2d'),tip=$('#maptip'),cap=$('#mapnow');
+ const places=[['London','Europe/London',-0.13,51.5],['Berlin','Europe/Berlin',13.4,52.5],['Barcelona','Europe/Madrid',2.17,41.4],['the Netherlands','Europe/Amsterdam',4.9,52.37],['Belgium','Europe/Brussels',4.35,50.85],['Denmark','Europe/Copenhagen',12.57,55.68],['Sweden','Europe/Stockholm',18.07,59.33],['Poland','Europe/Warsaw',21,52.2],['Hungary','Europe/Budapest',19.04,47.5],['Italy','Europe/Rome',12.5,41.9],['Seoul','Asia/Seoul',127,37.57],['Taiwan','Asia/Taipei',121.5,25.03],['Mumbai','Asia/Kolkata',72.88,19.08],['Vancouver','America/Vancouver',-123.1,49.28],['Montréal','America/Toronto',-73.57,45.5],['New York','America/New_York',-74,40.71],['São Paulo','America/Sao_Paulo',-46.63,-23.55]];
+ const L0=-135,L1=140,A0=-35,A1=68;let W=0,H=0,shift=0,nyT=null,playing=false,bursts=[],visited=[],raf=0,down=null;
+ const xy=(lon,lat)=>[(lon-L0)/(L1-L0)*W,(A1-lat)/(A1-A0)*H];
+ const fmts={};const local=(tz,t)=>(fmts[tz]=fmts[tz]||new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'})).format(t);
+ const words=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];const say=n=>n<=10?words[n]:String(n);
+ const sun=t=>{const y=new Date(t).getUTCFullYear(),doy=(t-Date.UTC(y,0,1))/864e5;return[-23.44*R*Math.cos(2*Math.PI*(doy+10)/365),-15*((t%864e5)/36e5-12)]};
+ const alt=(lat,lon,[dec,sl])=>Math.sin(lat*R)*Math.sin(dec)+Math.cos(lat*R)*Math.cos(dec)*Math.cos((lon-sl)*R);
+ const now=()=>nyT??Date.now()+shift*36e5;
+ const draw=()=>{if(!W)return;const t=now(),s=sun(t),c=6;ctx.clearRect(0,0,W,H);
+  for(let x=0;x<W;x+=c)for(let y=0;y<H;y+=c){const a=alt(A1-(y+c/2)/H*(A1-A0),L0+(x+c/2)/W*(L1-L0),s);if(a>-.1){ctx.fillStyle=`rgba(242,193,78,${Math.min(1,(a+.1)/.35)*.14})`;ctx.fillRect(x,y,c,c)}}
+  ctx.fillStyle='#2c2933';for(let lon=-120;lon<=135;lon+=15)for(let lat=-30;lat<=60;lat+=15){const[x,y]=xy(lon,lat);ctx.fillRect(x-1,y-1,2,2)}
+  if(visited.length>1){ctx.strokeStyle='rgba(195,177,226,.6)';ctx.lineWidth=1;ctx.beginPath();visited.forEach((i,k)=>{const[x,y]=xy(places[i][2],places[i][3]);k?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+  let dark=0;places.forEach(p=>{const[x,y]=xy(p[2],p[3]),day=alt(p[3],p[2],s)>0;if(!day)dark++;ctx.beginPath();ctx.arc(x,y,day?3.6:3,0,7);ctx.fillStyle=day?'#f2c14e':'#c3b1e2';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=day?6:12;ctx.fill();ctx.shadowBlur=0});
+  const pn=performance.now();bursts=bursts.filter(b=>pn-b.b<1500);bursts.forEach(b=>{const a=(pn-b.b)/1500,r=6+a*30;ctx.lineWidth=1.6;for(let k=0;k<14;k++){const g=k/14*Math.PI*2+b.r;ctx.strokeStyle=k%2?`rgba(242,193,78,${1-a})`:`rgba(195,177,226,${1-a})`;ctx.beginPath();ctx.moveTo(b.x+Math.cos(g)*r*.55,b.y+Math.sin(g)*r*.55);ctx.lineTo(b.x+Math.cos(g)*r,b.y+Math.sin(g)*r);ctx.stroke()}});
+  if(nyT==null){const n=Math.round(Math.abs(shift)),hrs=`${n>10?n:words[n].toLowerCase()} hour${n===1?'':'s'}`;
+   const lead=n===0?'Right now it is':shift>0?`In ${hrs} it will be`:`${hrs[0].toUpperCase()+hrs.slice(1)} ago it was`;
+   cap.textContent=`${lead} ${local('Europe/London',t)} in London and ${local('Asia/Seoul',t)} in Seoul. ${dark?`${say(dark)} of our 17 places ${dark===1?'is':'are'}`:'None of our 17 places is'} in the dark.`}};
+ const loop=()=>{draw();raf=(playing||bursts.length)?requestAnimationFrame(loop):0};const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+ new ResizeObserver(()=>{const r=devicePixelRatio||1;W=map.clientWidth;H=map.clientHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);draw()}).observe(map);
+ setInterval(()=>{if(!raf)draw()},30000);
+ const near=e=>{const b=map.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=-1,bd=22;places.forEach((p,i)=>{const[x,y]=xy(p[2],p[3]),d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=i}});return best};
+ const show=i=>{if(i<0){tip.hidden=true;return}const p=places[i],[x,y]=xy(p[2],p[3]);tip.textContent=`${p[0][0].toUpperCase()+p[0].slice(1)} · ${local(p[1],now())}`;tip.style.left=x+'px';tip.style.top=y+'px';tip.hidden=false};
+ const setShift=h=>{shift=Math.max(-24,Math.min(24,h));$('#nowBtn').hidden=!Math.round(shift);tip.hidden=true;draw()};
+ map.addEventListener('pointerdown',e=>{if(playing)return;down={x:e.clientX,s:shift,moved:0};map.setPointerCapture(e.pointerId)});
+ map.addEventListener('pointermove',e=>{if(!down){show(near(e));return}const dx=e.clientX-down.x;down.moved=Math.max(down.moved,Math.abs(dx));if(down.moved>6){if(nyT!=null)nyT=null;setShift(down.s+dx/W*24)}});
+ map.addEventListener('pointerup',e=>{if(down&&down.moved<=6){const i=near(e);show(i);if(i>=0&&visited[visited.length-1]!==i){visited.push(i);draw();if(new Set(visited).size===places.length)secret('connect','You joined up all 17 places. That is all of us.')}}down=null});
+ map.addEventListener('pointercancel',()=>{down=null});
+ map.addEventListener('pointerleave',()=>{if(!down)tip.hidden=true});
+ map.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'||playing)return;e.preventDefault();nyT=null;setShift(Math.round(shift)+(e.key==='ArrowRight'?1:-1))});
+ $('#nowBtn').onclick=()=>{nyT=null;setShift(0)};
+ const offMin=(tz,d)=>{const p={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(d).forEach(x=>p[x.type]=+x.value);return(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-d.getTime())/6e4};
+ const NY=Date.UTC(2027,0,1),mids=places.map(p=>NY-offMin(p[1],new Date(NY))*6e4);
+ $('#nyBtn').onclick=()=>{if(playing)return;playing=true;tip.hidden=true;$('#nyBtn').disabled=true;$('#nowBtn').hidden=true;
+  const T0=Math.min(...mids)-40*6e4,T1=Math.max(...mids)+40*6e4,dur=reduced?7000:15000,st=performance.now(),rung=new Set();
+  const step=()=>{const k=Math.min(1,(performance.now()-st)/dur);nyT=T0+(T1-T0)*k;
+   mids.forEach((m,i)=>{if(nyT>=m&&!rung.has(i)){rung.add(i);const[x,y]=xy(places[i][2],places[i][3]);bursts.push({x,y,b:performance.now(),r:Math.random()});cap.textContent=`Happy 2027, ${places[i][0]}. (${rung.size} of 17)`}});
+   if(k<1)requestAnimationFrame(step);else{playing=false;$('#nyBtn').disabled=false;$('#nowBtn').hidden=false;cap.textContent='2027 has reached all 17 places. Seoul got there first and Vancouver last, 17 hours later.'}kick()};
+  requestAnimationFrame(step)};
+}
+
+/* hear 177 days of calls; and the empty days */
+{const cal=$('#cal'),btn=$('#hear');let ac=null,raf=0,cur=null;const label=btn.textContent;
+ cal.addEventListener('click',e=>{if(e.target.closest('i[data-v="0"]'))secret('rest','Nobody at Dm was on a call that day. Good.')});
+ const stop=()=>{cancelAnimationFrame(raf);if(ac){ac.close();ac=null}if(cur)cur.classList.remove('now');cur=null;btn.textContent=label};
+ btn.onclick=()=>{if(ac){stop();return}const AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.textContent='This browser cannot play sound';return}
+  ac=new AC();const sc=[0,2,4,7,9,12,14,16,19,21,24],st=.11,t0=ac.currentTime+.08;
+  meet.forEach((v,i)=>{if(!v)return;const at=t0+i*st,o=ac.createOscillator(),g=ac.createGain(),soft=v<10;o.type=soft?'sine':'triangle';o.frequency.value=220*2**(sc[Math.round(v/54*(sc.length-1))]/12)*(soft?4:1);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(soft?.04:.1,at+.01);g.gain.exponentialRampToValueAtTime(.0005,at+st*.95);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+st)});
+  btn.textContent='■ Stop';const cells={};cal.querySelectorAll('i[data-i]').forEach(c=>cells[c.dataset.i]=c);
+  const tick=()=>{if(!ac)return;const k=Math.floor((ac.currentTime-t0)/st);if(k>=meet.length){stop();return}if(cur!==cells[k]){if(cur)cur.classList.remove('now');cur=cells[k]||null;if(cur)cur.classList.add('now')}raf=requestAnimationFrame(tick)};tick()}}
+
+/* pull a cracker */
+{const jokes=[['What is Dm’s favourite carol?','‘Silent Night’: 87% of it happens in DMs.'],['How many Stewards does it take to change a lightbulb?','Nominations are open until January.'],['Why did the wiki stay home for the holidays?','Too many open links.'],['What did the hunch say to the strategy?','‘I had a feeling about you.’'],['Why was the timesheet late for the party?','It was logged on 31 December.'],['What do you call 17 experiments at once?','The first cycle. Never again.']];
+ const tries=['take one whole day with no calls at all.','tell someone at Dm what they did for your year.','go for a walk without a podcast.','read something long that has nothing to do with work.','cook for someone.','write down one thing you want to stop doing in 2027.'];
+ const hats=['#f2c14e','#e9788a','#7fc8a9','#a28cc6','#6fb3e0'];
+ let n=Math.floor(Math.random()*jokes.length),popped=false,x0=null;
+ const cr=$('#cracker'),l=$('#cl'),r=$('#cr'),pz=$('#prize'),btn=$('#pullBtn');
+ const set=(d,anim)=>[l,r].forEach((h,i)=>{h.style.transition=anim&&!reduced?'transform .4s cubic-bezier(.2,1.4,.4,1)':'none';h.style.transform=`translateX(${i?d:-d}px) rotate(${popped?(i?8:-10):0}deg)`});
+ const pop=()=>{if(popped)return;popped=true;cr.classList.add('popped');set(30,true);const[q,a]=jokes[n%jokes.length],t=tries[n%tries.length],c=hats[n%hats.length];n++;
+  pz.innerHTML=`<svg viewBox="0 0 80 40" width="72" height="36" aria-hidden="true" style="flex:none"><path d="M2 38V10l14 14L28 4l12 18L52 4l12 20 14-14v28z" fill="${c}"/></svg><div><p><b>${esc(q)}</b><br>${esc(a)}</p><p class="soft">Something to try over the break: ${esc(t)}</p></div>`;pz.hidden=false;btn.textContent='Pull another'};
+ const reset=()=>{popped=false;cr.classList.remove('popped');pz.hidden=true;set(0,true)};
+ btn.onclick=()=>{if(popped){reset();setTimeout(pop,reduced?0:450)}else pop()};
+ cr.addEventListener('pointerdown',e=>{if(popped)return;x0=e.clientX;cr.setPointerCapture(e.pointerId)});
+ cr.addEventListener('pointermove',e=>{if(x0==null)return;const d=Math.abs(e.clientX-x0)/2;if(d>55){x0=null;pop();return}set(d+(d>28?Math.random()*2:0),false)});
+ const release=()=>{if(x0!=null&&!popped)set(0,true);x0=null};cr.addEventListener('pointerup',release);cr.addEventListener('pointercancel',release);
+}
+}
+</script>
+
+</body></html>
