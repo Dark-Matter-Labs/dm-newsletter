@@ -387,7 +387,7 @@ main a:hover{text-decoration-thickness:2px}
 <section class="band holiday" id="holiday"><div class="aurora"></div><div class="wrap two">
   <div><h2>Before the break</h2>
     <h3 style="margin-top:22px">A letter to 2036</h3>
-    <p>Dm turns 20 in 2036. If you like, write a few lines to whoever is here then. The letters will be sealed and opened at the 20th anniversary.</p>
+    <p>Dm turns 20 in 2036. If you like, write a few lines to whoever is here then. Keep it somewhere safe, and open it in 2036.</p>
     <button class="pill ghost" id="letterBtn" type="button">Write your letter</button></div>
   <div><h3>Winter around Dm</h3><p class="soft">Light one for each festival you mark.</p><div class="lights" id="lights"></div></div>
 </div>
@@ -525,7 +525,7 @@ $('#issueBtn').onclick=e=>{e.stopPropagation();secret('archive');openDlg(`<h3>Th
 /* time capsule */
 $('#letterBtn').onclick=()=>$('#lockBtn').click();
 $('#lockBtn').onclick=()=>{let saved='';try{saved=localStorage.getItem('dm2036')||''}catch(e){}
- openDlg(`<h3>A letter to 2036</h3><p>Write to whoever is at Dm when it turns 20. It stays in your browser only.</p><textarea id="cap" style="width:100%;min-height:140px;font:16px/1.5 inherit;font-family:inherit;padding:10px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)">${esc(saved)}</textarea><p id="capNote" class="soft" style="font-size:14px"></p>`);
+ openDlg(`<h3>A letter to 2036</h3><p>Write to whoever is at Dm when it turns 20. It stays in this browser only, so copy it somewhere safe.</p><textarea id="cap" style="width:100%;min-height:140px;font:16px/1.5 inherit;font-family:inherit;padding:10px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)">${esc(saved)}</textarea><p id="capNote" class="soft" style="font-size:14px"></p>`);
  $('#cap').addEventListener('input',e=>{try{localStorage.setItem('dm2036',e.target.value);$('#capNote').textContent='Kept in this browser.'}catch(err){$('#capNote').textContent='This browser will not keep it, so copy it somewhere safe.'}})};
 
 /* send form */
