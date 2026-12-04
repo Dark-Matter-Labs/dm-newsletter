@@ -431,7 +431,7 @@ main a:hover{text-decoration-thickness:2px}
     <p class="lede">Before the holidays, take five minutes. No one is grading this. Pick one question, or none, and sit with it.</p>
     <ol class="qs"><li>What is one thing you made this year that you are proud of, however small?</li><li>Who at Dm made your year better, and have you told them?</li><li>What did you let go of in 2026?</li><li>What do you want to carry into Dm’s next ten years?</li><li>If 2026 were a weather, what was it?</li></ol></div>
   <div class="send"><h3>Send one thing back</h3>
-    <p class="soft">One word, one sentence, or one picture that holds your 2026. Post it as a reply in the ‘Dm’s 2026, in our own words’ thread in <a href="https://slack.com/app_redirect?channel=CC80ATV42" target="_blank" rel="noopener">#org-hq</a>. Everything posted there opens Issue #10.</p>
+    <p class="soft">One word, one sentence, or one picture that holds your 2026. Post it as a reply in the ‘Dm’s 2026, in our own words’ thread in <a href="https://darkmatterlabs.slack.com/archives/CC80ATV42/p1796373679976759" target="_blank" rel="noopener">#org-hq</a>. Everything posted there opens Issue #10.</p>
     <form id="sendForm"><label for="oneThing">Your word or sentence</label><textarea id="oneThing" placeholder="Fog, then sun."></textarea>
     <button class="pill" type="submit">Float it up and copy</button></form>
     <p class="soft" id="sendNote" style="margin-top:12px;font-size:14px">Nothing is sent from this page. Your words float up and are copied, ready to paste into the thread.</p></div>
@@ -591,7 +591,7 @@ $('#lockBtn').onclick=()=>{let saved='';try{saved=localStorage.getItem('dm2036')
 /* send form */
 $('#sendForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#oneThing').value.trim();if(!v){$('#sendNote').textContent='Write a word or a sentence first.';return}
  const ln=document.createElement('span');ln.className='lantern';ln.textContent=v.length>60?v.slice(0,57)+'…':v;ln.style.left=(6+Math.random()*50)+'%';ln.style.setProperty('--drift',(Math.random()*80-40)+'px');$('#reflect').append(ln);setTimeout(()=>ln.remove(),reduced?2600:9600);
- const link='<a href="https://slack.com/app_redirect?channel=CC80ATV42" target="_blank" rel="noopener">#org-hq</a>';
+ const link='<a href="https://darkmatterlabs.slack.com/archives/CC80ATV42/p1796373679976759" target="_blank" rel="noopener">#org-hq</a>';
  const done=()=>{$('#oneThing').value='';$('#sendNote').innerHTML='Copied. Paste it as a reply in the thread in '+link+'.'};
  const keep=()=>{$('#sendNote').innerHTML='There it goes. Copy your words from the box and post them in the thread in '+link+'.'};
  navigator.clipboard?navigator.clipboard.writeText(v).then(done,keep):keep()});
